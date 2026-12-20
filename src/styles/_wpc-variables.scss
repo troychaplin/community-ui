@@ -3,11 +3,12 @@
 // Spacing
 $wpc-spacing-2x-small: 0.25rem;
 $wpc-spacing-x-small: 0.5rem;
-$wpc-spacing-small: 1rem;
-$wpc-spacing-medium: clamp(1.25rem, 2.5vw, 1.75rem);
-$wpc-spacing-large: clamp(2rem, 4.5vw, 3.5rem);
-$wpc-spacing-x-large: clamp(3rem, 7vw, 5rem);
-$wpc-spacing-2x-large: clamp(4rem, 10vw, 7.5rem);
+$wpc-spacing-small: 0.75rem;
+$wpc-spacing-medium: 1rem;
+$wpc-spacing-large: clamp(1.25rem, 2vw, 1.5rem);
+$wpc-spacing-x-large: clamp(1.5rem, 3vw, 2.5rem);
+$wpc-spacing-2x-large: clamp(2.5rem, 5vw, 4rem);
+$wpc-spacing-3x-large: clamp(3rem, 8vw, 7rem);
 
 $wpc-spacing: (
   '2x-small': $wpc-spacing-2x-small,
@@ -17,18 +18,21 @@ $wpc-spacing: (
   'large': $wpc-spacing-large,
   'x-large': $wpc-spacing-x-large,
   '2x-large': $wpc-spacing-2x-large,
+  '3x-large': $wpc-spacing-3x-large,
 );
 
 // Border Radius
-$wpc-radius-sm: 4px;
-$wpc-radius-md: 6px;
-$wpc-radius-lg: 8px;
+$wpc-radius-sm: 6px;
+$wpc-radius-md: 10px;
+$wpc-radius-lg: 16px;
+$wpc-radius-xl: 24px;
 $wpc-radius-full: 9999px;
 
 $wpc-radius: (
   'sm': $wpc-radius-sm,
   'md': $wpc-radius-md,
   'lg': $wpc-radius-lg,
+  'xl': $wpc-radius-xl,
   'full': $wpc-radius-full,
 );
 

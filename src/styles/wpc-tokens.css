@@ -2,57 +2,115 @@
 
 :root {
   /* Colors */
-  --wpc--color-neutral-50: #fafafa;
-  --wpc--color-neutral-100: #f5f5f5;
-  --wpc--color-neutral-200: #e5e5e5;
-  --wpc--color-neutral-400: #a3a3a3;
-  --wpc--color-neutral-600: #525252;
-  --wpc--color-neutral-800: #262626;
-  --wpc--color-neutral-900: #171717;
-  --wpc--color-neutral-950: #0a0a0a;
+  --wpc--color-neutral-50: #f7f8fa;
+  --wpc--color-neutral-100: #f2f4f8;
+  --wpc--color-neutral-200: #e4e7ee;
+  --wpc--color-neutral-300: #cbd1dc;
+  --wpc--color-neutral-400: #9ca3af;
+  --wpc--color-neutral-500: #646b79;
+  --wpc--color-neutral-600: #4a5568;
+  --wpc--color-neutral-700: #374151;
+  --wpc--color-neutral-800: #1f2937;
+  --wpc--color-neutral-900: #111827;
+  --wpc--color-navy-700: #2a3f8f;
+  --wpc--color-navy-800: #1b2f5c;
+  --wpc--color-navy-900: #12233f;
+  --wpc--color-navy-950: #0b1a2e;
+  --wpc--color-blue-50: #eef1ff;
+  --wpc--color-blue-200: #b4c2ff;
+  --wpc--color-blue-300: #8fa4ff;
+  --wpc--color-blue-400: #5b79ff;
+  --wpc--color-blue-600: #3858e9;
+  --wpc--color-blue-700: #2a43b8;
+  --wpc--color-teal-50: #e6faf7;
+  --wpc--color-teal-300: #5eead4;
+  --wpc--color-teal-500: #14b8a6;
+  --wpc--color-teal-700: #0f766e;
+  --wpc--color-amber-50: #fff4d6;
+  --wpc--color-amber-500: #f2a900;
+  --wpc--color-amber-800: #8a5a00;
+  --wpc--color-purple-50: #f4edfd;
+  --wpc--color-purple-500: #9b5de5;
+  --wpc--color-purple-700: #6b2fb3;
+  --wpc--color-red-50: #fdecec;
+  --wpc--color-red-500: #e5484d;
+  --wpc--color-red-700: #b4232a;
   --wpc--color-white: #ffffff;
   --wpc--color-black: #000000;
-  --wpc--color-primary: var(--wpc--color-neutral-900);
-  --wpc--color-primary-hover: var(--wpc--color-neutral-600);
-  --wpc--color-accent: var(--wpc--color-neutral-900);
-  --wpc--color-heading: var(--wpc--color-neutral-950);
-  --wpc--color-text: var(--wpc--color-neutral-800);
-  --wpc--color-text-muted: var(--wpc--color-neutral-600);
+  --wpc--color-primary: var(--wpc--color-blue-600);
+  --wpc--color-primary-hover: var(--wpc--color-blue-700);
+  --wpc--color-primary-tint: var(--wpc--color-blue-50);
+  --wpc--color-accent: var(--wpc--color-red-500);
+  --wpc--color-focus: var(--wpc--color-blue-600);
+  --wpc--color-heading: var(--wpc--color-navy-950);
+  --wpc--color-text: var(--wpc--color-neutral-600);
+  --wpc--color-text-strong: var(--wpc--color-navy-950);
+  --wpc--color-text-muted: var(--wpc--color-neutral-500);
   --wpc--color-background: var(--wpc--color-white);
   --wpc--color-surface: var(--wpc--color-white);
-  --wpc--color-surface-tint: var(--wpc--color-neutral-50);
+  --wpc--color-surface-tint: var(--wpc--color-neutral-100);
   --wpc--color-border: var(--wpc--color-neutral-200);
-  --wpc--color-border-hover: var(--wpc--color-neutral-400);
+  --wpc--color-border-hover: var(--wpc--color-neutral-300);
+  --wpc--color-inverse-surface: var(--wpc--color-navy-950);
+  --wpc--color-inverse-surface-raised: var(--wpc--color-navy-800);
+  --wpc--color-inverse-glow: var(--wpc--color-navy-700);
+  --wpc--color-inverse-text: var(--wpc--color-white);
+  --wpc--color-inverse-text-muted: rgb(255 255 255 / 0.72);
+  --wpc--color-inverse-text-subtle: rgb(255 255 255 / 0.55);
+  --wpc--color-inverse-border: rgb(255 255 255 / 0.12);
+  --wpc--color-inverse-fill: rgb(255 255 255 / 0.08);
+  --wpc--color-inverse-accent: var(--wpc--color-blue-300);
+  --wpc--color-inverse-positive: var(--wpc--color-teal-300);
+  --wpc--color-region-bc: var(--wpc--color-teal-500);
+  --wpc--color-region-bc-text: var(--wpc--color-teal-700);
+  --wpc--color-region-bc-tint: var(--wpc--color-teal-50);
+  --wpc--color-region-prairies: var(--wpc--color-amber-500);
+  --wpc--color-region-prairies-text: var(--wpc--color-amber-800);
+  --wpc--color-region-prairies-tint: var(--wpc--color-amber-50);
+  --wpc--color-region-ontario: var(--wpc--color-blue-400);
+  --wpc--color-region-ontario-text: var(--wpc--color-blue-700);
+  --wpc--color-region-ontario-tint: var(--wpc--color-blue-50);
+  --wpc--color-region-quebec: var(--wpc--color-purple-500);
+  --wpc--color-region-quebec-text: var(--wpc--color-purple-700);
+  --wpc--color-region-quebec-tint: var(--wpc--color-purple-50);
+  --wpc--color-region-atlantic: var(--wpc--color-red-500);
+  --wpc--color-region-atlantic-text: var(--wpc--color-red-700);
+  --wpc--color-region-atlantic-tint: var(--wpc--color-red-50);
+  --wpc--color-region-north: var(--wpc--color-neutral-400);
+  --wpc--color-region-north-text: var(--wpc--color-neutral-600);
+  --wpc--color-region-north-tint: var(--wpc--color-neutral-100);
 
   /* Spacing */
   --wpc--spacing-2x-small: 0.25rem;
   --wpc--spacing-x-small: 0.5rem;
-  --wpc--spacing-small: 1rem;
-  --wpc--spacing-medium: clamp(1.25rem, 2.5vw, 1.75rem);
-  --wpc--spacing-large: clamp(2rem, 4.5vw, 3.5rem);
-  --wpc--spacing-x-large: clamp(3rem, 7vw, 5rem);
-  --wpc--spacing-2x-large: clamp(4rem, 10vw, 7.5rem);
+  --wpc--spacing-small: 0.75rem;
+  --wpc--spacing-medium: 1rem;
+  --wpc--spacing-large: clamp(1.25rem, 2vw, 1.5rem);
+  --wpc--spacing-x-large: clamp(1.5rem, 3vw, 2.5rem);
+  --wpc--spacing-2x-large: clamp(2.5rem, 5vw, 4rem);
+  --wpc--spacing-3x-large: clamp(3rem, 8vw, 7rem);
 
   /* Font Families */
-  --wpc--font-family-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --wpc--font-family-serif: Georgia, Cambria, 'Times New Roman', Times, serif;
-  --wpc--font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --wpc--font-family-sans: 'Geist Variable', 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --wpc--font-family-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Geist Variable', 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --wpc--font-family-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 
   /* Font Sizes */
-  --wpc--font-size-x-small: clamp(0.75rem, 0.75rem + ((1vw - 0.2rem) * 0.104), 0.8125rem);
+  --wpc--font-size-x-small: clamp(0.6875rem, 0.6875rem + ((1vw - 0.2rem) * 0.104), 0.75rem);
   --wpc--font-size-small: clamp(0.8125rem, 0.8125rem + ((1vw - 0.2rem) * 0.104), 0.875rem);
   --wpc--font-size-medium: clamp(0.9375rem, 0.9375rem + ((1vw - 0.2rem) * 0.104), 1rem);
   --wpc--font-size-large: clamp(1rem, 1rem + ((1vw - 0.2rem) * 0.208), 1.125rem);
   --wpc--font-size-x-large: clamp(1.125rem, 1.125rem + ((1vw - 0.2rem) * 0.208), 1.25rem);
   --wpc--font-size-2x-large: clamp(1.25rem, 1.25rem + ((1vw - 0.2rem) * 0.417), 1.5rem);
-  --wpc--font-size-heading-small: clamp(1.375rem, 1.375rem + ((1vw - 0.2rem) * 0.625), 1.75rem);
-  --wpc--font-size-heading-medium: clamp(1.75rem, 1.75rem + ((1vw - 0.2rem) * 1.25), 2.5rem);
-  --wpc--font-size-heading-large: clamp(2.125rem, 2.125rem + ((1vw - 0.2rem) * 1.458), 3rem);
-  --wpc--font-size-display: clamp(2.75rem, 2.75rem + ((1vw - 0.2rem) * 2.917), 4.5rem);
+  --wpc--font-size-heading-small: clamp(1.5rem, 1.5rem + ((1vw - 0.2rem) * 0.833), 2rem);
+  --wpc--font-size-heading-medium: clamp(2rem, 2rem + ((1vw - 0.2rem) * 1.667), 3rem);
+  --wpc--font-size-heading-large: clamp(2.75rem, 2.75rem + ((1vw - 0.2rem) * 2.917), 4.5rem);
+  --wpc--font-size-display: clamp(2.875rem, 2.875rem + ((1vw - 0.2rem) * 3.958), 5.25rem);
 
   /* Shadows */
-  --wpc--shadow-subtle: 0 1px 2px rgb(0 0 0 / 0.04), 0 1px 3px rgb(0 0 0 / 0.06);
-  --wpc--shadow-raised: 0 12px 32px -12px rgb(0 0 0 / 0.25);
+  --wpc--shadow-subtle: 0 1px 2px rgb(11 26 46 / 0.04), 0 1px 3px rgb(11 26 46 / 0.06);
+  --wpc--shadow-raised: 0 20px 40px -12px rgb(11 26 46 / 0.14);
+  --wpc--shadow-overlay: 0 30px 60px rgb(0 0 0 / 0.35);
 
   /* Font Weights */
   --wpc--font-weight-light: 300;
@@ -60,18 +118,20 @@
   --wpc--font-weight-medium: 500;
   --wpc--font-weight-semibold: 600;
   --wpc--font-weight-bold: 700;
+  --wpc--font-weight-extrabold: 800;
 
   /* Line Heights */
   --wpc--line-height-flat: 1;
-  --wpc--line-height-tight: 1.1;
-  --wpc--line-height-snug: 1.3;
+  --wpc--line-height-tight: 1.05;
+  --wpc--line-height-snug: 1.2;
   --wpc--line-height-normal: 1.5;
-  --wpc--line-height-relaxed: 1.65;
+  --wpc--line-height-relaxed: 1.6;
 
   /* Border Radius */
-  --wpc--radius-sm: 4px;
-  --wpc--radius-md: 6px;
-  --wpc--radius-lg: 8px;
+  --wpc--radius-sm: 6px;
+  --wpc--radius-md: 10px;
+  --wpc--radius-lg: 16px;
+  --wpc--radius-xl: 24px;
   --wpc--radius-full: 9999px;
 
   /* Transitions */
@@ -85,7 +145,7 @@
 
   /* Layout */
   --wpc--layout-content-size: 768px;
-  --wpc--layout-wide-size: 1280px;
+  --wpc--layout-wide-size: 1200px;
   --wpc--layout-small-size: 600px;
   --wpc--layout-full-size: 100vw;
 
@@ -94,7 +154,7 @@
   --wpc--viewport-tablet: 960px;
 
   /* Root Spacing */
-  --wpc--root-padding-x: var(--wpc--spacing-medium);
+  --wpc--root-padding-x: var(--wpc--spacing-large);
   --wpc--root-padding-y: 0;
   --wpc--root-padding-top: var(--wpc--root-padding-y);
   --wpc--root-padding-right: var(--wpc--root-padding-x);

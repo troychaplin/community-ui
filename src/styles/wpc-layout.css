@@ -18,7 +18,7 @@
 }
 
 :where(.entry-content) > * + * {
-  margin-block-start: var(--wpc--spacing-small);
+  margin-block-start: var(--wpc--spacing-medium);
 }
 
 .is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)) {
