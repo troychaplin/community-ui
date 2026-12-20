@@ -1,0 +1,20 @@
+@use '../../styles/mixins' as *;
+
+.wpc-region-dot {
+    @include region-modifiers;
+
+    display: inline-block;
+    flex-shrink: 0;
+    border-radius: var(--wpc--radius-full);
+    background-color: var(--wpc-region);
+
+    &--small {
+        width: step(0.5);
+        height: step(0.5);
+    }
+
+    &--medium {
+        width: step(0.625);
+        height: step(0.625);
+    }
+}

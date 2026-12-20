@@ -1,0 +1,101 @@
+@use '../../styles/wpc-variables' as *;
+@use '../../styles/mixins' as *;
+
+.wpc-hero {
+    @include inverse-roles;
+
+    padding-block-end: var(--wpc--spacing-2x-large);
+    background:
+        radial-gradient(ellipse at 70% 0%, var(--wpc--color-inverse-surface-raised) 0%, transparent 60%),
+        var(--wpc--color-inverse-surface);
+
+    &__inner {
+        @include container;
+
+        display: flex;
+        flex-direction: column;
+        gap: var(--wpc--spacing-x-large);
+        padding-block-start: var(--wpc--spacing-x-large);
+
+        @include above-tablet {
+            padding-block-start: var(--wpc--spacing-2x-large);
+        }
+    }
+
+    &__intro {
+        display: flex;
+        flex-direction: column;
+        gap: var(--wpc--spacing-x-large);
+
+        @include above-tablet {
+            flex-direction: row;
+            align-items: flex-end;
+            justify-content: space-between;
+        }
+    }
+
+    &__copy {
+        display: flex;
+        flex-direction: column;
+        gap: var(--wpc--spacing-large);
+        max-width: calc(var(--wpc--layout-content-size) * 1.0);
+    }
+
+    &__eyebrow {
+        @include mono-label;
+
+        display: flex;
+        align-items: center;
+        gap: var(--wpc--spacing-x-small);
+        margin: 0;
+        color: var(--wpc--color-text);
+    }
+
+    &__eyebrow-dot {
+        width: step(0.5);
+        height: step(0.5);
+        border-radius: var(--wpc--radius-full);
+        background-color: var(--wpc--color-accent);
+    }
+
+    &__title {
+        margin: 0;
+        font-size: var(--wpc--font-size-display);
+        line-height: 0.98;
+        letter-spacing: var(--wpc--letter-spacing-tighter);
+    }
+
+    &__highlight {
+        color: var(--wpc--color-link);
+    }
+
+    &__description {
+        max-width: calc(var(--wpc--layout-content-size) * 0.8);
+        margin: 0;
+        color: var(--wpc--color-text);
+        font-size: var(--wpc--font-size-large);
+        line-height: var(--wpc--line-height-normal);
+    }
+
+    &__stats {
+        @include reset-list;
+
+        display: none;
+
+        @include above-tablet {
+            display: flex;
+            flex-shrink: 0;
+            gap: var(--wpc--spacing-x-large);
+            padding-block-end: var(--wpc--spacing-x-small);
+        }
+    }
+
+    &__media {
+        display: none;
+        margin-block-start: var(--wpc--spacing-medium);
+
+        @include above-tablet {
+            display: block;
+        }
+    }
+}

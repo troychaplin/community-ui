@@ -6,6 +6,7 @@
 
 // Hand-written global styles (globals, focus, selection)
 @use './base/globals';
+@use './base/letter-spacing';
 @use './base/spacing';
 @use './base/typography';
 @use './base/utils';

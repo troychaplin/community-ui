@@ -62,8 +62,73 @@ docs/components/component-name.md
 
 Grouped as in Storybook, where each component is titled `Components/<Group>/<Name>`. Add a group as the first component that needs it lands.
 
+### Actions
+
+| Component | Variants / notes | Depends on | Status |
+|---|---|---|---|
+| [Button](./button.md) | A button, or a link styled as one when it has an `href` | Link | complete |
+| [ArrowLink](./arrow-link.md) | A text link with a trailing arrow, for "View group", "All events" and the like | Icon, Link | complete |
+
+### Cards
+
+| Component | Variants / notes | Depends on | Status |
+|---|---|---|---|
+| [EventCard](./event-card.md) | An upcoming meetup: date, group, title and who's going. The whole card links to the event. | DateBadge, Chip, AvatarStack, Link | complete |
+| [GroupCard](./group-card.md) | A meetup group: its station code on a dark panel crossed by its region's line, then its details. The whole card links to the group. | AvatarStack, RegionDot, Icon, Link | complete |
+| [SlackCard](./slack-card.md) | An invitation to the community Slack with a preview of a channel | Button | complete |
+| [PostCard](./post-card.md) | A community update or news post. The whole card links to the post. | Chip, Icon, Link | complete |
+
+### Content
+
+| Component | Variants / notes | Depends on | Status |
+|---|---|---|---|
+| [RegionDot](./region-dot.md) | A decorative dot in a region's line colour. Always pair it with the region's name in text. | — | complete |
+| [Chip](./chip.md) | A small uppercase label: a group code, a post category, a status | — | complete |
+| [AvatarStack](./avatar-stack.md) | Overlapping initials for the people going to an event or running a group | — | complete |
+| [DateBadge](./date-badge.md) | A calendar-leaf date: short month over the day | — | complete |
+| [Stat](./stat.md) | A figure with its label: members, events a month, the year a group started | — | complete |
+| [FaqList](./faq-list.md) | Questions that open to show their answers, built on <details> so it works without JavaScript | Icon | complete |
+
+### Forms
+
+| Component | Variants / notes | Depends on | Status |
+|---|---|---|---|
+| [SearchBar](./search-bar.md) | The meetup search: a white field with "Near me" and submit buttons. One pill on wide screens, stacked on phones. Controlled: the app owns `value`. | Button, Icon | complete |
+| [SegmentedControl](./segmented-control.md) | A row of toggle buttons where one is pressed, e.g. the groups' Grid / Map view. Controlled. | Icon | complete |
+| [RegionFilter](./region-filter.md) | Filters the groups by province or region. Controlled: the app owns `value`. | RegionDot, Icon | complete |
+| [TextField](./text-field.md) | A labelled text input or textarea. Controlled: the app owns `value`. Takes the colours of the section it sits in, so it works on light and dark forms. | — | complete |
+| [SelectField](./select-field.md) | A labelled native select. Controlled: the app owns `value`. | Icon | complete |
+
+### Layout
+
+| Component | Variants / notes | Depends on | Status |
+|---|---|---|---|
+| [Section](./section.md) | A full-width page band with a colour scheme and a centred content column | — | complete |
+| [Grid](./grid.md) | Lays cards out in equal columns that drop to two on tablets and one on phones | — | complete |
+| [SectionHeading](./section-heading.md) | The eyebrow, title, description and optional action that open a page section | — | complete |
+
+### Navigation
+
+| Component | Variants / notes | Depends on | Status |
+|---|---|---|---|
+| [Logo](./logo.md) | The station-ring mark and site name, linking home | Link | complete |
+| [LanguageSwitch](./language-switch.md) | Links to the current page in each language, the current one marked | Link | complete |
+| [SiteHeader](./site-header.md) | The top bar: logo, main navigation and language switch, with a menu button on narrow screens. It has no background of its own, so it takes the section it sits in. | Logo, LanguageSwitch, Button, Icon, Link | complete |
+| [MobileMenu](./mobile-menu.md) | The full-screen navigation the SiteHeader's menu button opens on narrow screens. Controlled: the app owns `open`. | Logo, LanguageSwitch, Button, Icon, Link | complete |
+| [SiteFooter](./site-footer.md) | The dark site footer: a strip of region colours, the brand, link columns and the language list | Logo, LanguageSwitch, Button, Link | complete |
+
+### Sections
+
+| Component | Variants / notes | Depends on | Status |
+|---|---|---|---|
+| [NetworkMap](./network-map.md) | The transit-style map of meetup groups: region lines joining station labels. Data driven, so the same component draws any country. | RegionDot, Link | complete |
+| [Hero](./hero.md) | The dark home page hero: header, headline, stats, search and the network map | Stat | complete |
+| [RouteSteps](./route-steps.md) | Numbered steps drawn as stations on a line: across on wide screens, down on phones | ArrowLink | complete |
+| [StartGroupForm](./start-group-form.md) | The dark "start a group" proposal form. Controlled: the app owns the values and submits them. | TextField, SelectField, Button, Icon | complete |
+
 ### Utilities
 
 | Component | Variants / notes | Depends on | Status |
 |---|---|---|---|
 | LinkProvider | supplies an app's router link to every component that renders a link; plain `<a>` without one | — | complete |
+| [Icon](./icon.md) | An outline icon drawn in its text colour | — | complete |

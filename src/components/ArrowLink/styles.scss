@@ -1,0 +1,38 @@
+@use '../../styles/mixins' as *;
+
+.wpc-arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--wpc--spacing-2x-small);
+    color: var(--wpc--color-link);
+    font-weight: var(--wpc--font-weight-semibold);
+    line-height: var(--wpc--line-height-snug);
+    text-decoration: none;
+    white-space: nowrap;
+
+    .wpc-icon {
+        transition: transform var(--wpc--transition-fast);
+    }
+
+    &:hover {
+        color: var(--wpc--color-link);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+
+        .wpc-icon {
+            transform: translateX(2px);
+        }
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+
+    &--small {
+        font-size: var(--wpc--font-size-small);
+    }
+
+    &--medium {
+        font-size: var(--wpc--font-size-medium);
+    }
+}

@@ -1,0 +1,104 @@
+@use '../../styles/mixins' as *;
+
+.wpc-mobile-menu {
+    @include inverse-roles;
+
+    position: fixed;
+    inset: 0;
+    z-index: var(--wpc--z-500);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background:
+        radial-gradient(ellipse at 90% 0%, var(--wpc--color-inverse-surface-raised) 0%, transparent 65%),
+        var(--wpc--color-inverse-surface);
+
+    &__bar {
+        @include container;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: step(4);
+    }
+
+    &__close {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: step(2.5);
+        height: step(2.5);
+        padding: 0;
+        border: 0;
+        border-radius: var(--wpc--radius-full);
+        background-color: var(--wpc--color-surface-tint);
+        color: var(--wpc--color-text-strong);
+        cursor: pointer;
+
+        &:focus-visible {
+            @include focus-ring;
+        }
+    }
+
+    &__nav {
+        @include container;
+
+        flex: 1;
+        padding-block-start: var(--wpc--spacing-x-large);
+    }
+
+    &__links {
+        @include reset-list;
+
+        li + li {
+            border-top: 1px solid var(--wpc--color-border);
+        }
+    }
+
+    &__link {
+        @include display-type('heading-small');
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-block: var(--wpc--spacing-medium);
+        color: var(--wpc--color-text-strong);
+        text-decoration: none;
+
+        .wpc-icon {
+            color: var(--wpc--color-text-muted);
+        }
+
+        &:hover {
+            color: var(--wpc--color-text-strong);
+        }
+
+        &[aria-current='page'] .wpc-icon {
+            color: var(--wpc--color-accent);
+        }
+
+        &:focus-visible {
+            @include focus-ring;
+        }
+    }
+
+    &__footer {
+        @include container;
+
+        display: flex;
+        flex-direction: column;
+        gap: var(--wpc--spacing-small);
+        padding-block: var(--wpc--spacing-large) var(--wpc--spacing-x-large);
+    }
+
+    // The compact switch stretched to the menu's width
+    &__languages {
+        .wpc-language-switch__list > li {
+            flex: 1;
+        }
+
+        .wpc-language-switch__link {
+            min-height: step(2.5);
+        }
+    }
+}

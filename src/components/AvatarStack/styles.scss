@@ -1,0 +1,44 @@
+@use '../../styles/mixins' as *;
+
+.wpc-avatar-stack {
+    @include reset-list;
+
+    display: flex;
+    align-items: center;
+    padding-inline-start: var(--wpc--spacing-x-small);
+
+    &__avatar {
+        @include region-modifiers;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        flex-shrink: 0;
+        margin-inline-start: calc(var(--wpc--spacing-x-small) * -1);
+        border: 2px solid var(--wpc--color-background);
+        border-radius: var(--wpc--radius-full);
+        // The darker text colour keeps white initials readable on every region
+        background-color: var(--wpc-region-text);
+        color: var(--wpc--color-white);
+        font-weight: var(--wpc--font-weight-bold);
+        line-height: var(--wpc--line-height-flat);
+
+        &--more {
+            background-color: var(--wpc--color-text-strong);
+            color: var(--wpc--color-background);
+        }
+    }
+
+    &--small &__avatar {
+        width: step(1.75);
+        height: step(1.75);
+        font-size: calc(var(--wpc--font-size-x-small) * 0.9);
+    }
+
+    &--medium &__avatar {
+        width: step(2.25);
+        height: step(2.25);
+        font-size: var(--wpc--font-size-x-small);
+    }
+}

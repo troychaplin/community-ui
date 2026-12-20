@@ -1,0 +1,25 @@
+@use '../../styles/mixins' as *;
+
+.wpc-chip {
+    @include region-modifiers;
+    @include mono-label;
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--wpc--spacing-x-small);
+    box-sizing: border-box;
+    min-height: step(1.625);
+    padding-inline: var(--wpc--spacing-small);
+    border-radius: var(--wpc--radius-full);
+    background-color: var(--wpc-region-tint, var(--wpc--color-surface-tint));
+    color: var(--wpc-region-text, var(--wpc--color-text-strong));
+    white-space: nowrap;
+
+    &__dot {
+        width: step(0.4375);
+        height: step(0.4375);
+        flex-shrink: 0;
+        border-radius: var(--wpc--radius-full);
+        background-color: var(--wpc-region, currentColor);
+    }
+}

@@ -58,3 +58,43 @@ export const flexAlignClasses = {
     end: 'end',
     stretch: 'stretch',
 };
+
+// Meetup regions. Each has a line colour, a darker text colour and a tint
+// (--wpc--color-region-{name}, -text, -tint).
+export const regionClasses = {
+    bc: 'bc',
+    prairies: 'prairies',
+    ontario: 'ontario',
+    quebec: 'quebec',
+    atlantic: 'atlantic',
+    north: 'north',
+};
+
+export type Region = keyof typeof regionClasses;
+
+// Button and button-like controls
+export const buttonVariantClasses = {
+    primary: 'primary',
+    strong: 'strong',
+    outline: 'outline',
+    subtle: 'subtle',
+};
+
+export const sizeClasses = {
+    small: 'small',
+    medium: 'medium',
+    large: 'large',
+};
+
+// Section colour schemes. `inverse` re-declares the colour roles for a dark section.
+export const sectionToneClasses = {
+    default: 'default',
+    tint: 'tint',
+    inverse: 'inverse',
+};
+
+export const headingLevelClasses = {
+    2: 'h2',
+    3: 'h3',
+    4: 'h4',
+};

@@ -1,0 +1,9 @@
+// Letter-spacing tokens. component2block has no letterSpacing token category, so these are
+// declared here with the same --wpc-- naming. baseStyles can reference them as raw var() values.
+:root {
+    --wpc--letter-spacing-tighter: -0.035em;
+    --wpc--letter-spacing-tight: -0.02em;
+    --wpc--letter-spacing-normal: 0;
+    --wpc--letter-spacing-wide: 0.08em;
+    --wpc--letter-spacing-wider: 0.1em;
+}

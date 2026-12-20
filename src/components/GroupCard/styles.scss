@@ -1,0 +1,246 @@
+@use '../../styles/mixins' as *;
+
+.wpc-group-card {
+    @include region-modifiers;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--wpc--color-border);
+    border-radius: var(--wpc--radius-lg);
+    background-color: var(--wpc--color-surface);
+    transition:
+        border-color var(--wpc--transition-fast),
+        box-shadow var(--wpc--transition-fast);
+
+    &:hover {
+        border-color: var(--wpc--color-border-hover);
+        box-shadow: var(--wpc--shadow-raised);
+    }
+
+    &:focus-within {
+        @include focus-ring;
+    }
+
+    // The dark panel is art: it stays dark in any section
+    &__panel {
+        @include inverse-roles;
+
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: var(--wpc--spacing-small);
+        padding: var(--wpc--spacing-large);
+        background:
+            radial-gradient(
+                circle at 90% 0%,
+                color-mix(in srgb, var(--wpc-region) 50%, transparent) 0%,
+                transparent 65%
+            ),
+            var(--wpc--color-inverse-surface);
+    }
+
+    &__code {
+        font-family: var(--wpc--font-family-display);
+        font-size: var(--wpc--font-size-heading-large);
+        font-weight: var(--wpc--font-weight-bold);
+        line-height: var(--wpc--line-height-flat);
+        letter-spacing: var(--wpc--letter-spacing-tight);
+        color: var(--wpc--color-text-strong);
+    }
+
+    &__badge {
+        display: flex;
+        align-items: center;
+        min-height: step(1.75);
+        padding-inline: var(--wpc--spacing-small);
+        border-radius: var(--wpc--radius-full);
+        background-color: var(--wpc--color-surface-tint);
+        color: var(--wpc--color-text-strong);
+        font-size: var(--wpc--font-size-x-small);
+        font-weight: var(--wpc--font-weight-medium);
+        white-space: nowrap;
+    }
+
+    &__line {
+        position: absolute;
+        right: 0;
+        left: 0;
+        height: 6px;
+        background-color: var(--wpc-region);
+    }
+
+    &__station {
+        position: absolute;
+        left: var(--wpc--spacing-large);
+        box-sizing: border-box;
+        width: step(1.25);
+        height: step(1.25);
+        border: 4px solid var(--wpc--color-inverse-surface);
+        border-radius: var(--wpc--radius-full);
+        background-color: var(--wpc--color-white);
+    }
+
+    &__body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: var(--wpc--spacing-small);
+        padding: var(--wpc--spacing-large);
+    }
+
+    &__region {
+        @include mono-label;
+
+        display: flex;
+        align-items: center;
+        gap: var(--wpc--spacing-x-small);
+        margin: 0;
+        color: var(--wpc--color-text-muted);
+    }
+
+    &__name {
+        margin: 0;
+        font-size: var(--wpc--font-size-2x-large);
+    }
+
+    &__link {
+        @include stretched-link;
+
+        color: var(--wpc--color-heading);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--wpc--color-heading);
+        }
+
+        &:focus-visible {
+            outline: none;
+        }
+    }
+
+    &__description {
+        flex: 1;
+        margin: 0;
+        color: var(--wpc--color-text);
+        font-size: var(--wpc--font-size-medium);
+        line-height: var(--wpc--line-height-normal);
+    }
+
+    &__stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--wpc--spacing-large);
+        margin: var(--wpc--spacing-2x-small) 0 0;
+        padding-block: var(--wpc--spacing-small);
+        border-block: 1px solid var(--wpc--color-border);
+    }
+
+    &__stat {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 2px;
+
+        dt {
+            @include mono-label;
+
+            color: var(--wpc--color-text-muted);
+        }
+
+        dd {
+            margin: 0;
+            color: var(--wpc--color-text-strong);
+            font-size: var(--wpc--font-size-medium);
+            font-weight: var(--wpc--font-weight-semibold);
+            white-space: nowrap;
+        }
+    }
+
+    &__footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--wpc--spacing-small);
+        padding-block-start: var(--wpc--spacing-2x-small);
+    }
+
+    &__cta {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--wpc--spacing-2x-small);
+        margin-inline-start: auto;
+        color: var(--wpc--color-link);
+        font-size: var(--wpc--font-size-medium);
+        font-weight: var(--wpc--font-weight-semibold);
+        white-space: nowrap;
+    }
+
+    // Full: a tall panel with the line across its foot
+    &--full &__panel {
+        min-height: step(10.75);
+    }
+
+    &--full &__line {
+        bottom: step(1.875);
+    }
+
+    &--full &__station {
+        bottom: calc(#{step(1.875)} - #{step(0.4375)});
+    }
+
+    // Compact: a shorter panel and a one-line summary with an arrow
+    &--compact &__panel {
+        min-height: step(6.5);
+        padding: var(--wpc--spacing-medium) var(--wpc--spacing-large);
+    }
+
+    &--compact &__code {
+        font-size: var(--wpc--font-size-heading-medium);
+    }
+
+    &--compact &__line {
+        bottom: step(1.25);
+    }
+
+    &--compact &__station {
+        bottom: calc(#{step(1.25)} - #{step(0.4375)});
+    }
+
+    &--compact &__body {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: var(--wpc--spacing-medium) var(--wpc--spacing-large);
+    }
+
+    &--compact &__summary {
+        display: flex;
+        flex-direction: column;
+        gap: var(--wpc--spacing-2x-small);
+        min-width: 0;
+    }
+
+    &--compact &__name {
+        font-size: var(--wpc--font-size-x-large);
+    }
+
+    &__meta {
+        margin: 0;
+        color: var(--wpc--color-text-muted);
+        font-size: var(--wpc--font-size-small);
+    }
+
+    &__arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: step(2.5);
+        height: step(2.5);
+        border-radius: var(--wpc--radius-full);
+        background-color: var(--wpc--color-surface-tint);
+        color: var(--wpc--color-text-strong);
+    }
+}

@@ -1,0 +1,63 @@
+@use '../../styles/mixins' as *;
+
+.wpc-language-switch {
+    &__list {
+        @include reset-list;
+
+        display: flex;
+    }
+
+    &__link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--wpc--color-text);
+        font-weight: var(--wpc--font-weight-semibold);
+        line-height: var(--wpc--line-height-flat);
+        text-decoration: none;
+        white-space: nowrap;
+
+        &:hover {
+            color: var(--wpc--color-text-strong);
+        }
+
+        &:focus-visible {
+            @include focus-ring;
+        }
+    }
+
+    &--compact &__list {
+        padding: 3px;
+        border-radius: var(--wpc--radius-full);
+        background-color: var(--wpc--color-surface-tint);
+    }
+
+    &--compact &__link {
+        min-height: step(1.875);
+        padding-inline: var(--wpc--spacing-small);
+        border-radius: var(--wpc--radius-full);
+        font-size: var(--wpc--font-size-small);
+
+        &--current,
+        &--current:hover {
+            background-color: var(--wpc--color-text-strong);
+            color: var(--wpc--color-background);
+        }
+    }
+
+    &--full &__list {
+        flex-direction: column;
+        gap: var(--wpc--spacing-small);
+    }
+
+    &--full &__link {
+        justify-content: flex-start;
+        font-size: var(--wpc--font-size-medium);
+        font-weight: var(--wpc--font-weight-normal);
+
+        &--current {
+            color: var(--wpc--color-text-strong);
+            font-weight: var(--wpc--font-weight-semibold);
+        }
+    }
+}

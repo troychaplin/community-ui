@@ -1,0 +1,53 @@
+@use '../../styles/mixins' as *;
+
+// Shared by TextField and SelectField
+.wpc-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wpc--spacing-x-small);
+
+    &__label {
+        color: var(--wpc--color-text);
+        font-size: var(--wpc--font-size-small);
+        font-weight: var(--wpc--font-weight-medium);
+    }
+
+    &__control {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: step(3);
+        padding: var(--wpc--spacing-small) var(--wpc--spacing-medium);
+        border: 1px solid var(--wpc--color-border-hover);
+        border-radius: var(--wpc--radius-md);
+        background-color: var(--wpc--color-surface);
+        color: var(--wpc--color-text-strong);
+        font: inherit;
+        font-size: var(--wpc--font-size-medium);
+        line-height: var(--wpc--line-height-normal);
+
+        &::placeholder {
+            color: var(--wpc--color-text-muted);
+            opacity: 1;
+        }
+
+        &:hover {
+            border-color: var(--wpc--color-text-muted);
+        }
+
+        &:focus-visible {
+            @include focus-ring;
+
+            border-color: var(--wpc--color-focus);
+        }
+    }
+
+    textarea.wpc-field__control {
+        resize: vertical;
+    }
+
+    &__hint {
+        margin: 0;
+        color: var(--wpc--color-text-muted);
+        font-size: var(--wpc--font-size-small);
+    }
+}

@@ -1,0 +1,95 @@
+@use '../../styles/wpc-variables' as *;
+@use '../../styles/mixins' as *;
+
+.wpc-route-steps {
+    $station: step(2.75);
+
+    @include reset-list;
+
+    display: grid;
+    gap: 0;
+
+    @include above-tablet {
+        grid-template-columns: repeat(var(--wpc-route-count), minmax(0, 1fr));
+        gap: var(--wpc--spacing-x-large);
+    }
+
+    &__step {
+        @include region-modifiers;
+
+        position: relative;
+        display: flex;
+        gap: var(--wpc--spacing-medium);
+        padding-block-end: var(--wpc--spacing-x-large);
+
+        // The line from this station to the next: down on phones, across on wide screens
+        &:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: calc(#{$station} / 2);
+            left: calc(#{$station} / 2 - 3px);
+            width: 6px;
+            height: 100%;
+            background-color: var(--wpc-region);
+        }
+
+        &:last-child {
+            padding-block-end: 0;
+        }
+
+        @include above-tablet {
+            flex-direction: column;
+            padding-block-end: 0;
+
+            &:not(:last-child)::after {
+                top: calc(#{$station} / 2 - 3px);
+                left: calc(#{$station} / 2);
+                width: calc(100% + var(--wpc--spacing-x-large));
+                height: 6px;
+            }
+        }
+    }
+
+    &__station {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: $station;
+        height: $station;
+        flex-shrink: 0;
+        border: 5px solid var(--wpc-region);
+        border-radius: var(--wpc--radius-full);
+        background-color: var(--wpc--color-background);
+        color: var(--wpc--color-text-strong);
+        font-family: var(--wpc--font-family-display);
+        font-size: var(--wpc--font-size-large);
+        font-weight: var(--wpc--font-weight-bold);
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--wpc--spacing-x-small);
+        padding-block-start: var(--wpc--spacing-x-small);
+
+        @include above-tablet {
+            padding-block-start: 0;
+        }
+    }
+
+    &__title {
+        margin: 0;
+        font-size: var(--wpc--font-size-2x-large);
+    }
+
+    &__description {
+        margin: 0;
+        color: var(--wpc--color-text);
+        font-size: var(--wpc--font-size-medium);
+        line-height: var(--wpc--line-height-normal);
+    }
+}

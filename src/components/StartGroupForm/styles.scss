@@ -1,0 +1,89 @@
+@use '../../styles/wpc-variables' as *;
+@use '../../styles/mixins' as *;
+
+.wpc-start-group-form {
+    @include inverse-roles;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--wpc--spacing-x-large);
+    box-sizing: border-box;
+    padding: var(--wpc--spacing-x-large);
+    border-radius: var(--wpc--radius-xl);
+    background:
+        radial-gradient(ellipse at 100% 0%, var(--wpc--color-inverse-surface-raised) 0%, transparent 60%),
+        var(--wpc--color-inverse-surface);
+
+    &__text {
+        display: flex;
+        flex-direction: column;
+        gap: var(--wpc--spacing-small);
+    }
+
+    &__eyebrow {
+        @include mono-label;
+
+        margin: 0;
+        color: var(--wpc--color-link);
+    }
+
+    &__title {
+        margin: 0;
+        font-size: var(--wpc--font-size-heading-small);
+    }
+
+    &__description {
+        margin: 0;
+        color: var(--wpc--color-text);
+        font-size: var(--wpc--font-size-medium);
+        line-height: var(--wpc--line-height-normal);
+    }
+
+    &__form {
+        display: grid;
+        gap: var(--wpc--spacing-medium);
+
+        @include above-mobile {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    &__wide,
+    &__footer {
+        @include above-mobile {
+            grid-column: 1 / -1;
+        }
+    }
+
+    &__footer {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: var(--wpc--spacing-small);
+        padding-block-start: var(--wpc--spacing-x-small);
+
+        .wpc-button {
+            width: 100%;
+        }
+
+        @include above-mobile {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+
+            .wpc-button {
+                width: auto;
+            }
+        }
+    }
+
+    &__note {
+        margin: 0;
+        color: var(--wpc--color-text-muted);
+        font-size: var(--wpc--font-size-small);
+        text-align: center;
+
+        @include above-mobile {
+            text-align: start;
+        }
+    }
+}

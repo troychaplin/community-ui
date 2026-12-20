@@ -1,0 +1,48 @@
+@use '../../styles/mixins' as *;
+
+.wpc-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    color: var(--wpc--color-text-strong);
+    font-family: var(--wpc--font-family-display);
+    font-weight: var(--wpc--font-weight-bold);
+    line-height: var(--wpc--line-height-flat);
+    letter-spacing: var(--wpc--letter-spacing-tight);
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+        color: var(--wpc--color-text-strong);
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+
+    &__mark {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: 1.35em;
+        height: 1.35em;
+        border: 0.27em solid currentColor;
+        border-radius: var(--wpc--radius-full);
+    }
+
+    &__dot {
+        width: 0.27em;
+        height: 0.27em;
+        border-radius: var(--wpc--radius-full);
+        background-color: var(--wpc--color-accent);
+    }
+
+    &--medium {
+        font-size: var(--wpc--font-size-x-large);
+    }
+
+    &--large {
+        font-size: var(--wpc--font-size-2x-large);
+    }
+}
