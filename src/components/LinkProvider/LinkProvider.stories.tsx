@@ -1,8 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ComponentProps } from 'react';
-import { Button } from '../Button';
-import { FlexGroup } from '../FlexGroup';
-import { TextLink } from '../TextLink';
+import { Link } from './Link';
 import { LinkProvider } from './LinkProvider';
 
 const meta = {
@@ -12,7 +10,7 @@ const meta = {
         docs: {
             description: {
                 component:
-                    "Supplies the router's link component to every component that renders a link (Button, Card, TextLink and the rest). Without a provider they render a plain `<a>`. The site wraps the app in it with React Router's `Link` in `src/app/root.tsx`.",
+                    "Supplies a router's link component to every component that renders a link. Components render `Link` from `LinkProvider`, which is a plain `<a>` without a provider. An app wraps its tree in `LinkProvider` with its router's link (React Router's `Link`, `next/link`…).",
             },
         },
     },
@@ -21,7 +19,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-// Stands in for React Router's Link. The dashed outline shows which links went through it.
+// Stands in for a router's Link. The dashed outline shows which links went through it.
 const MockRouterLink = ({ children, style, ...rest }: ComponentProps<'a'>) => (
     <a
         {...rest}
@@ -33,12 +31,10 @@ const MockRouterLink = ({ children, style, ...rest }: ComponentProps<'a'>) => (
 );
 
 const Links = () => (
-    <FlexGroup gap="large" align="center">
-        <Button text="Find Local Meetups" href="#groups" />
-        <TextLink href="#groups" hasArrow>
-            View all groups
-        </TextLink>
-    </FlexGroup>
+    <p style={{ display: 'flex', gap: 'var(--wpc--spacing-large)' }}>
+        <Link href="#first">First link</Link>
+        <Link href="#second">Second link</Link>
+    </p>
 );
 
 export const PlainAnchors: Story = {

@@ -1,4 +1,4 @@
-// Global width classes for Gutenberg alignments, used by the layout components
+// Global width classes for Gutenberg alignments, for layout components to apply
 .alignsmall {
     max-width: var(--wpc--layout-small-size) !important;
 }
@@ -13,11 +13,4 @@
 
 .alignfull {
     max-width: var(--wpc--layout-full-size);
-}
-
-// Spacing between layout sections inside Main
-.wpc-main > div > .wpc-layout + .wpc-layout,
-.wpc-main > div > .wpc-layout + :not(.wpc-layout),
-.wpc-main > div > :not(.wpc-layout) + .wpc-layout {
-    margin-top: var(--wpc--spacing-x-large);
 }

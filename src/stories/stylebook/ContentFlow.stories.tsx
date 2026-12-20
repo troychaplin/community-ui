@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Main } from '../../components/Main/Main';
+import type { ReactNode } from 'react';
 
 const meta: Meta = {
     title: 'Overview/Stylebook/Content Flow',
@@ -12,6 +12,17 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj;
 
+// The WordPress layout classes that c2b's generated layout and typography CSS target, so the
+// global flow spacing (baseStyles.spacing) applies as it would in a page's content area
+const ContentArea = ({ children }: { children: ReactNode }) => (
+    <div
+        className="alignfull has-global-padding is-layout-constrained entry-content"
+        style={{ paddingBlock: 'var(--wpc--spacing-x-large)' }}
+    >
+        {children}
+    </div>
+);
+
 const SinglePara = () => (
     <p>
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean sit amet tortor
@@ -22,17 +33,16 @@ const SinglePara = () => (
     </p>
 );
 
-// How the global flow spacing (baseStyles.spacing) separates headings, paragraphs and lists inside Main
+// How the global flow spacing separates headings, paragraphs and lists
 export const ContentFlow: Story = {
     render: () => (
-        <Main>
+        <ContentArea>
             <h1>Heading One</h1>
 
             <p>
                 This is an example page. It is different from a blog post because it will stay in
                 one place and will show up in your site navigation (in most themes). Most people
-                start with an About page that introduces them to potential site visitors. It might
-                say something like this:
+                start with an About page that introduces them to potential site visitors.
             </p>
 
             <h2>Heading Two</h2>
@@ -110,14 +120,6 @@ export const ContentFlow: Story = {
             </ol>
 
             <SinglePara />
-
-            <p>
-                Hi there! I am a bike messenger by day, aspiring actor by night, and this is my
-                website. I live in Los Angeles, have a great dog named Jack, and I like piña
-                coladas. (And getting caught in the rain.)
-            </p>
-
-            <SinglePara />
-        </Main>
+        </ContentArea>
     ),
 };

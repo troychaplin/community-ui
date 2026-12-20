@@ -3,13 +3,12 @@ import '../stylebook.css';
 
 const prefix = config.prefix;
 const colors = config.tokens.color;
-const gradients = config.tokens.gradient;
 
 type SwatchEntry = {
     name: string;
-    preview: string; // hex value, var() reference or gradient string — set as the swatch background
+    preview: string; // hex value or var() reference — set as the swatch background
     cssVar: string;
-    displayValue?: string; // value to show below; undefined for gradients
+    displayValue?: string;
 };
 
 // Palette colours hold a literal value. Role colours point at a palette colour with
@@ -27,7 +26,7 @@ function parseColors(names?: string[], kind?: ColorKind, family?: string): Swatc
             return [];
         }
 
-        // A family is the palette steps named {family}-{step}: crimson-100 … crimson-700
+        // A family is the palette steps named {family}-{step}: neutral-50 … neutral-950
         if (family && (target || !name.startsWith(`${family}-`))) {
             return [];
         }
@@ -51,30 +50,18 @@ function parseColors(names?: string[], kind?: ColorKind, family?: string): Swatc
     }, []);
 }
 
-// c2b names gradient custom properties after the token, not its WordPress slug
-function parseGradients(): SwatchEntry[] {
-    return Object.entries(gradients).map(([name, def]) => ({
-        name,
-        preview: def.value,
-        cssVar: `--${prefix}--gradient-${name}`,
-    }));
-}
-
 type ColorSwatchesProps = {
-    gradient?: boolean;
     /** Show only palette colours or only role colours. Ignored with `names`. */
     kind?: ColorKind;
-    /** Show one palette family's steps (crimson, forest, sage, stone). Ignored with `names`. */
+    /** Show one palette family's steps (e.g. neutral). Ignored with `names`. */
     family?: string;
     names?: string[];
     title?: string;
     description?: string;
 };
 
-export function ColorSwatches({ gradient, kind, family, names, title, description }: ColorSwatchesProps) {
-    const entries = gradient
-        ? parseGradients()
-        : parseColors(names, names ? undefined : kind, names ? undefined : family);
+export function ColorSwatches({ kind, family, names, title, description }: ColorSwatchesProps) {
+    const entries = parseColors(names, names ? undefined : kind, names ? undefined : family);
 
     return (
         <section className="sb-section">

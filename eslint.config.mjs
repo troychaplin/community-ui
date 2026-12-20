@@ -36,12 +36,10 @@ export default defineConfig([
             ...react.configs['jsx-runtime'].rules,
             ...reactHooks.configs.recommended.rules,
             ...jsxA11y.configs.recommended.rules,
-            // PersonCard's `role` prop is a job title, not an ARIA role
-            'jsx-a11y/aria-role': ['error', { ignoreNonDOM: true }],
             // role="list" restores the list semantics Safari drops once list-style is removed
             'jsx-a11y/no-redundant-roles': ['error', { nav: ['navigation'], ul: ['list'], ol: ['list'] }],
         },
     },
     ...storybook.configs['flat/recommended'],
-    globalIgnores(['build/', '.react-router/', '.c2b/', 'storybook-static/']),
+    globalIgnores(['.c2b/', 'storybook-static/']),
 ]);

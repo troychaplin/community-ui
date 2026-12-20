@@ -8,11 +8,11 @@ One sentence: what the component is and what it renders. Name the element it pro
 
 2–4 bullets on appropriate uses, including at least one boundary: what this component is _not_ for.
 
-## Used in
+## Design
 
-Every place it appears in the designs.
+Where it appears in the designs, with a crop from `docs/design/`.
 
-![ComponentName in the homepage design](./images/component-name.png)
+![ComponentName in the design](./images/component-name.png)
 
 ## Import
 

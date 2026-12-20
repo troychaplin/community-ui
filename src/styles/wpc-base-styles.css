@@ -10,10 +10,9 @@ body {
 }
 
 :where(h1, h2, h3, h4, h5, h6) {
-  font-family: var(--wpc--font-family-serif);
-  font-weight: var(--wpc--font-weight-medium);
+  font-family: var(--wpc--font-family-sans);
+  font-weight: var(--wpc--font-weight-semibold);
   line-height: var(--wpc--line-height-tight);
-  letter-spacing: -0.01em;
   color: var(--wpc--color-heading);
 }
 

@@ -13,10 +13,6 @@
 # testing
 /coverage
 
-# react-router
-/build/
-/.react-router/
-
 # storybook
 /storybook-static/
 *storybook.log
@@ -37,5 +33,5 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 
-# component2block WordPress outputs (not used by the site)
+# component2block WordPress outputs (not used by Storybook)
 /.c2b

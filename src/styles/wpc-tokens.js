@@ -2,46 +2,27 @@
 
 export const wpcTokens = {
     color: {
-        crimson100: '#f5ebea',
-        crimson300: '#e8a5af',
-        crimson600: '#b01d33',
-        crimson700: '#8e1728',
-        forest100: '#e4efe8',
-        forest400: '#8fa79a',
-        forest600: '#5a7165',
-        forest800: '#2c493d',
-        forest900: '#1c3528',
-        forest950: '#0f251b',
-        sage50: '#eff4f0',
-        sage200: '#e2e7e3',
-        sage600: '#64706a',
-        sage800: '#34453c',
-        sage900: '#25332c',
-        stone50: '#faf8f4',
-        stone100: '#f1efea',
-        stone200: '#e8e6e1',
+        neutral50: '#fafafa',
+        neutral100: '#f5f5f5',
+        neutral200: '#e5e5e5',
+        neutral400: '#a3a3a3',
+        neutral600: '#525252',
+        neutral800: '#262626',
+        neutral900: '#171717',
+        neutral950: '#0a0a0a',
         white: '#ffffff',
-        primary: 'var(--wpc--color-crimson-600)',
-        primaryHover: 'var(--wpc--color-crimson-700)',
-        accent: 'var(--wpc--color-crimson-600)',
-        heading: 'var(--wpc--color-forest-950)',
-        text: 'var(--wpc--color-sage-900)',
-        textMuted: 'var(--wpc--color-sage-600)',
-        background: 'var(--wpc--color-stone-50)',
+        black: '#000000',
+        primary: 'var(--wpc--color-neutral-900)',
+        primaryHover: 'var(--wpc--color-neutral-600)',
+        accent: 'var(--wpc--color-neutral-900)',
+        heading: 'var(--wpc--color-neutral-950)',
+        text: 'var(--wpc--color-neutral-800)',
+        textMuted: 'var(--wpc--color-neutral-600)',
+        background: 'var(--wpc--color-white)',
         surface: 'var(--wpc--color-white)',
-        surfaceTint: 'var(--wpc--color-sage-50)',
-        border: 'var(--wpc--color-stone-200)',
-        borderHover: 'var(--wpc--color-sage-600)',
-        field: 'var(--wpc--color-white)',
-        fieldBorder: 'var(--wpc--color-border)',
-        inverse: 'var(--wpc--color-forest-950)',
-        textInverse: 'var(--wpc--color-forest-100)',
-        textInverseMuted: 'var(--wpc--color-forest-400)',
-        accentInverse: 'var(--wpc--color-crimson-300)'
-    },
-    gradient: {
-        blush: 'linear-gradient(160deg,rgb(246,236,230) 0%,rgb(250,248,244) 65%)',
-        forestGlow: 'radial-gradient(circle at 92% 18%,rgb(176 29 51 / 0.22) 0%,transparent 45%)'
+        surfaceTint: 'var(--wpc--color-neutral-50)',
+        border: 'var(--wpc--color-neutral-200)',
+        borderHover: 'var(--wpc--color-neutral-400)'
     },
     spacing: {
         x2Small: '0.25rem',
@@ -53,12 +34,12 @@ export const wpcTokens = {
         x2Large: 'clamp(4rem, 10vw, 7.5rem)'
     },
     fontFamily: {
-        serif: 'var(--font-cormorant), \'Cormorant Garamond\', Georgia, serif',
-        sans: 'var(--font-jakarta), \'Plus Jakarta Sans\', system-ui, sans-serif',
-        mono: 'var(--font-plex-mono), \'IBM Plex Mono\', ui-monospace, monospace'
+        sans: 'system-ui, -apple-system, \'Segoe UI\', Roboto, \'Helvetica Neue\', Arial, sans-serif',
+        serif: 'Georgia, Cambria, \'Times New Roman\', Times, serif',
+        mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, \'Liberation Mono\', monospace'
     },
     fontSize: {
-        xSmall: 'clamp(0.8125rem, 0.8125rem + ((1vw - 0.2rem) * 0.104), 0.875rem)',
+        xSmall: 'clamp(0.75rem, 0.75rem + ((1vw - 0.2rem) * 0.104), 0.8125rem)',
         small: 'clamp(0.8125rem, 0.8125rem + ((1vw - 0.2rem) * 0.104), 0.875rem)',
         medium: 'clamp(0.9375rem, 0.9375rem + ((1vw - 0.2rem) * 0.104), 1rem)',
         large: 'clamp(1rem, 1rem + ((1vw - 0.2rem) * 0.208), 1.125rem)',
@@ -67,11 +48,11 @@ export const wpcTokens = {
         headingSmall: 'clamp(1.375rem, 1.375rem + ((1vw - 0.2rem) * 0.625), 1.75rem)',
         headingMedium: 'clamp(1.75rem, 1.75rem + ((1vw - 0.2rem) * 1.25), 2.5rem)',
         headingLarge: 'clamp(2.125rem, 2.125rem + ((1vw - 0.2rem) * 1.458), 3rem)',
-        display: 'clamp(2.75rem, 2.75rem + ((1vw - 0.2rem) * 4.792), 5.625rem)'
+        display: 'clamp(2.75rem, 2.75rem + ((1vw - 0.2rem) * 2.917), 4.5rem)'
     },
     shadow: {
-        subtle: '0 1px 2px rgb(15 37 27 / 0.04), 0 1px 3px rgb(15 37 27 / 0.06)',
-        raised: '0 12px 32px -12px rgb(15 37 27 / 0.35)'
+        subtle: '0 1px 2px rgb(0 0 0 / 0.04), 0 1px 3px rgb(0 0 0 / 0.06)',
+        raised: '0 12px 32px -12px rgb(0 0 0 / 0.25)'
     },
     fontWeight: {
         light: '300',
@@ -106,10 +87,7 @@ export const wpcTokens = {
         contentSize: '768px',
         wideSize: '1280px',
         smallSize: '600px',
-        fullSize: '100vw',
-        avatarSmall: '2.25rem',
-        avatarMedium: '3.5rem',
-        avatarLarge: '4.75rem'
+        fullSize: '100vw'
     },
     viewport: {
         mobile: '600px',
@@ -127,10 +105,9 @@ export const wpcTokens = {
 };
 
 export const wpcTokenKeys = {
-    color: { 'crimson-100': 'crimson-100', 'crimson-300': 'crimson-300', 'crimson-600': 'crimson-600', 'crimson-700': 'crimson-700', 'forest-100': 'forest-100', 'forest-400': 'forest-400', 'forest-600': 'forest-600', 'forest-800': 'forest-800', 'forest-900': 'forest-900', 'forest-950': 'forest-950', 'sage-50': 'sage-50', 'sage-200': 'sage-200', 'sage-600': 'sage-600', 'sage-800': 'sage-800', 'sage-900': 'sage-900', 'stone-50': 'stone-50', 'stone-100': 'stone-100', 'stone-200': 'stone-200', white: 'white', primary: 'primary', 'primary-hover': 'primary-hover', accent: 'accent', heading: 'heading', text: 'text', 'text-muted': 'text-muted', background: 'background', surface: 'surface', 'surface-tint': 'surface-tint', border: 'border', 'border-hover': 'border-hover', field: 'field', 'field-border': 'field-border', inverse: 'inverse', 'text-inverse': 'text-inverse', 'text-inverse-muted': 'text-inverse-muted', 'accent-inverse': 'accent-inverse' },
-    gradient: { blush: 'blush', 'forest-glow': 'forest-glow' },
+    color: { 'neutral-50': 'neutral-50', 'neutral-100': 'neutral-100', 'neutral-200': 'neutral-200', 'neutral-400': 'neutral-400', 'neutral-600': 'neutral-600', 'neutral-800': 'neutral-800', 'neutral-900': 'neutral-900', 'neutral-950': 'neutral-950', white: 'white', black: 'black', primary: 'primary', 'primary-hover': 'primary-hover', accent: 'accent', heading: 'heading', text: 'text', 'text-muted': 'text-muted', background: 'background', surface: 'surface', 'surface-tint': 'surface-tint', border: 'border', 'border-hover': 'border-hover' },
     spacing: { '2x-small': '2x-small', 'x-small': 'x-small', small: 'small', medium: 'medium', large: 'large', 'x-large': 'x-large', '2x-large': '2x-large' },
-    fontFamily: { serif: 'serif', sans: 'sans', mono: 'mono' },
+    fontFamily: { sans: 'sans', serif: 'serif', mono: 'mono' },
     fontSize: { 'x-small': 'x-small', small: 'small', medium: 'medium', large: 'large', 'x-large': 'x-large', '2x-large': '2x-large', 'heading-small': 'heading-small', 'heading-medium': 'heading-medium', 'heading-large': 'heading-large', display: 'display' },
     shadow: { subtle: 'subtle', raised: 'raised' },
     fontWeight: { light: 'light', normal: 'normal', medium: 'medium', semibold: 'semibold', bold: 'bold' },
@@ -138,7 +115,7 @@ export const wpcTokenKeys = {
     radius: { sm: 'sm', md: 'md', lg: 'lg', full: 'full' },
     transition: { fast: 'fast', normal: 'normal' },
     z: { '100': '100', '200': '200', '500': '500' },
-    layout: { 'content-size': 'content-size', 'wide-size': 'wide-size', 'small-size': 'small-size', 'full-size': 'full-size', 'avatar-small': 'avatar-small', 'avatar-medium': 'avatar-medium', 'avatar-large': 'avatar-large' },
+    layout: { 'content-size': 'content-size', 'wide-size': 'wide-size', 'small-size': 'small-size', 'full-size': 'full-size' },
     viewport: { mobile: 'mobile', tablet: 'tablet' }
 };
 

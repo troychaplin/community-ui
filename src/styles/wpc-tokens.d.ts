@@ -2,10 +2,9 @@
 
 export declare const wpcTokens: Record<string, Record<string, string>>;
 export declare const wpcTokenKeys: {
-    readonly color: { readonly 'crimson-100': 'crimson-100'; readonly 'crimson-300': 'crimson-300'; readonly 'crimson-600': 'crimson-600'; readonly 'crimson-700': 'crimson-700'; readonly 'forest-100': 'forest-100'; readonly 'forest-400': 'forest-400'; readonly 'forest-600': 'forest-600'; readonly 'forest-800': 'forest-800'; readonly 'forest-900': 'forest-900'; readonly 'forest-950': 'forest-950'; readonly 'sage-50': 'sage-50'; readonly 'sage-200': 'sage-200'; readonly 'sage-600': 'sage-600'; readonly 'sage-800': 'sage-800'; readonly 'sage-900': 'sage-900'; readonly 'stone-50': 'stone-50'; readonly 'stone-100': 'stone-100'; readonly 'stone-200': 'stone-200'; readonly white: 'white'; readonly primary: 'primary'; readonly 'primary-hover': 'primary-hover'; readonly accent: 'accent'; readonly heading: 'heading'; readonly text: 'text'; readonly 'text-muted': 'text-muted'; readonly background: 'background'; readonly surface: 'surface'; readonly 'surface-tint': 'surface-tint'; readonly border: 'border'; readonly 'border-hover': 'border-hover'; readonly field: 'field'; readonly 'field-border': 'field-border'; readonly inverse: 'inverse'; readonly 'text-inverse': 'text-inverse'; readonly 'text-inverse-muted': 'text-inverse-muted'; readonly 'accent-inverse': 'accent-inverse' };
-    readonly gradient: { readonly blush: 'blush'; readonly 'forest-glow': 'forest-glow' };
+    readonly color: { readonly 'neutral-50': 'neutral-50'; readonly 'neutral-100': 'neutral-100'; readonly 'neutral-200': 'neutral-200'; readonly 'neutral-400': 'neutral-400'; readonly 'neutral-600': 'neutral-600'; readonly 'neutral-800': 'neutral-800'; readonly 'neutral-900': 'neutral-900'; readonly 'neutral-950': 'neutral-950'; readonly white: 'white'; readonly black: 'black'; readonly primary: 'primary'; readonly 'primary-hover': 'primary-hover'; readonly accent: 'accent'; readonly heading: 'heading'; readonly text: 'text'; readonly 'text-muted': 'text-muted'; readonly background: 'background'; readonly surface: 'surface'; readonly 'surface-tint': 'surface-tint'; readonly border: 'border'; readonly 'border-hover': 'border-hover' };
     readonly spacing: { readonly '2x-small': '2x-small'; readonly 'x-small': 'x-small'; readonly small: 'small'; readonly medium: 'medium'; readonly large: 'large'; readonly 'x-large': 'x-large'; readonly '2x-large': '2x-large' };
-    readonly fontFamily: { readonly serif: 'serif'; readonly sans: 'sans'; readonly mono: 'mono' };
+    readonly fontFamily: { readonly sans: 'sans'; readonly serif: 'serif'; readonly mono: 'mono' };
     readonly fontSize: { readonly 'x-small': 'x-small'; readonly small: 'small'; readonly medium: 'medium'; readonly large: 'large'; readonly 'x-large': 'x-large'; readonly '2x-large': '2x-large'; readonly 'heading-small': 'heading-small'; readonly 'heading-medium': 'heading-medium'; readonly 'heading-large': 'heading-large'; readonly display: 'display' };
     readonly shadow: { readonly subtle: 'subtle'; readonly raised: 'raised' };
     readonly fontWeight: { readonly light: 'light'; readonly normal: 'normal'; readonly medium: 'medium'; readonly semibold: 'semibold'; readonly bold: 'bold' };
@@ -13,7 +12,7 @@ export declare const wpcTokenKeys: {
     readonly radius: { readonly sm: 'sm'; readonly md: 'md'; readonly lg: 'lg'; readonly full: 'full' };
     readonly transition: { readonly fast: 'fast'; readonly normal: 'normal' };
     readonly z: { readonly '100': '100'; readonly '200': '200'; readonly '500': '500' };
-    readonly layout: { readonly 'content-size': 'content-size'; readonly 'wide-size': 'wide-size'; readonly 'small-size': 'small-size'; readonly 'full-size': 'full-size'; readonly 'avatar-small': 'avatar-small'; readonly 'avatar-medium': 'avatar-medium'; readonly 'avatar-large': 'avatar-large' };
+    readonly layout: { readonly 'content-size': 'content-size'; readonly 'wide-size': 'wide-size'; readonly 'small-size': 'small-size'; readonly 'full-size': 'full-size' };
     readonly viewport: { readonly mobile: 'mobile'; readonly tablet: 'tablet' };
 };
 export default wpcTokens;
