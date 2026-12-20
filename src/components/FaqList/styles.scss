@@ -1,0 +1,58 @@
+@use '../../styles/mixins' as *;
+
+.wpc-faq-list {
+    border-top: 1px solid var(--wpc--color-border);
+
+    &__item {
+        border-bottom: 1px solid var(--wpc--color-border);
+    }
+
+    &__question {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--wpc--spacing-medium);
+        padding-block: var(--wpc--spacing-large);
+        color: var(--wpc--color-text-strong);
+        font-size: var(--wpc--font-size-large);
+        font-weight: var(--wpc--font-weight-semibold);
+        list-style: none;
+        cursor: pointer;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &:focus-visible {
+            @include focus-ring;
+        }
+    }
+
+    &__icon--open {
+        display: none;
+    }
+
+    &__item[open] &__icon--open {
+        display: block;
+    }
+
+    &__item[open] &__icon--closed {
+        display: none;
+    }
+
+    &__answer {
+        max-width: calc(var(--wpc--layout-content-size) * 0.85);
+        padding-block-end: var(--wpc--spacing-large);
+        color: var(--wpc--color-text);
+        font-size: var(--wpc--font-size-medium);
+        line-height: var(--wpc--line-height-relaxed);
+
+        > :first-child {
+            margin-top: 0;
+        }
+
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+}

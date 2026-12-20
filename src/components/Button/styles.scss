@@ -1,0 +1,96 @@
+@use '../../styles/mixins' as *;
+
+.wpc-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--wpc--spacing-x-small);
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    border-radius: var(--wpc--radius-full);
+    font-family: var(--wpc--font-family-sans);
+    font-weight: var(--wpc--font-weight-semibold);
+    line-height: var(--wpc--line-height-flat);
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color var(--wpc--transition-fast),
+        border-color var(--wpc--transition-fast),
+        color var(--wpc--transition-fast);
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
+
+    // Sizes
+    &--small {
+        min-height: step(2.5);
+        padding-inline: var(--wpc--spacing-medium);
+        font-size: var(--wpc--font-size-small);
+    }
+
+    &--medium {
+        min-height: step(3);
+        padding-inline: var(--wpc--spacing-large);
+        font-size: var(--wpc--font-size-medium);
+    }
+
+    &--large {
+        min-height: step(3.25);
+        padding-inline: var(--wpc--spacing-x-large);
+        font-size: var(--wpc--font-size-medium);
+    }
+
+    // Variants
+    &--primary {
+        background-color: var(--wpc--color-primary);
+        color: var(--wpc--color-white);
+
+        &:hover {
+            background-color: var(--wpc--color-primary-hover);
+            color: var(--wpc--color-white);
+        }
+    }
+
+    // Dark on light; white on dark, since a dark section swaps text-strong and background
+    &--strong {
+        background-color: var(--wpc--color-text-strong);
+        color: var(--wpc--color-background);
+
+        &:hover {
+            background-color: var(--wpc--color-text);
+            color: var(--wpc--color-background);
+        }
+    }
+
+    &--outline {
+        border-color: var(--wpc--color-border-hover);
+        background-color: transparent;
+        color: var(--wpc--color-text-strong);
+
+        &:hover {
+            background-color: var(--wpc--color-surface-tint);
+            color: var(--wpc--color-text-strong);
+        }
+    }
+
+    &--subtle {
+        background-color: var(--wpc--color-surface-tint);
+        color: var(--wpc--color-text-strong);
+
+        &:hover {
+            background-color: var(--wpc--color-border);
+            color: var(--wpc--color-text-strong);
+        }
+    }
+
+    &--full-width {
+        width: 100%;
+    }
+}

@@ -1,0 +1,121 @@
+@use '../../styles/wpc-variables' as *;
+@use '../../styles/mixins' as *;
+
+.wpc-site-footer {
+    @include inverse-roles;
+
+    background-color: var(--wpc--color-inverse-surface);
+
+    &__stripe {
+        display: flex;
+        height: 6px;
+    }
+
+    &__band {
+        @include region-modifiers;
+
+        flex: 1;
+        background-color: var(--wpc-region);
+    }
+
+    &__inner {
+        @include container;
+
+        display: flex;
+        flex-direction: column;
+        gap: var(--wpc--spacing-2x-large);
+        padding-block: var(--wpc--spacing-2x-large) var(--wpc--spacing-x-large);
+    }
+
+    &__main {
+        display: flex;
+        flex-direction: column;
+        gap: var(--wpc--spacing-x-large);
+
+        @include above-tablet {
+            flex-direction: row;
+            justify-content: space-between;
+        }
+    }
+
+    &__brand {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--wpc--spacing-medium);
+        max-width: calc(var(--wpc--layout-content-size) * 0.45);
+    }
+
+    &__description {
+        margin: 0;
+        color: var(--wpc--color-text);
+        font-size: var(--wpc--font-size-small);
+        line-height: var(--wpc--line-height-relaxed);
+    }
+
+    &__columns {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--wpc--spacing-x-large) var(--wpc--spacing-large);
+
+        @include above-mobile {
+            grid-template-columns: repeat(4, minmax(0, auto));
+            gap: var(--wpc--spacing-2x-large);
+        }
+    }
+
+    &__column {
+        display: flex;
+        flex-direction: column;
+        gap: var(--wpc--spacing-medium);
+    }
+
+    &__heading {
+        @include mono-label;
+
+        margin: 0;
+        color: var(--wpc--color-text-muted);
+    }
+
+    &__links {
+        @include reset-list;
+
+        display: flex;
+        flex-direction: column;
+        gap: var(--wpc--spacing-small);
+    }
+
+    &__link {
+        color: var(--wpc--color-text);
+        font-size: var(--wpc--font-size-medium);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--wpc--color-text-strong);
+            text-decoration: underline;
+        }
+
+        &:focus-visible {
+            @include focus-ring;
+        }
+    }
+
+    &__bottom {
+        display: flex;
+        flex-direction: column;
+        gap: var(--wpc--spacing-x-small);
+        padding-block-start: var(--wpc--spacing-large);
+        border-top: 1px solid var(--wpc--color-border);
+        color: var(--wpc--color-text-muted);
+        font-size: var(--wpc--font-size-small);
+
+        p {
+            margin: 0;
+        }
+
+        @include above-mobile {
+            flex-direction: row;
+            justify-content: space-between;
+        }
+    }
+}

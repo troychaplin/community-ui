@@ -1,0 +1,122 @@
+@use '../../styles/wpc-variables' as *;
+@use '../../styles/mixins' as *;
+
+.wpc-region-filter {
+    &__tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--wpc--spacing-x-small);
+    }
+
+    &__tab {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--wpc--spacing-x-small);
+        min-height: step(2.5);
+        padding-inline: var(--wpc--spacing-medium);
+        border: 1px solid var(--wpc--color-border);
+        border-radius: var(--wpc--radius-full);
+        background-color: var(--wpc--color-surface);
+        color: var(--wpc--color-text-strong);
+        font: inherit;
+        font-size: var(--wpc--font-size-small);
+        font-weight: var(--wpc--font-weight-medium);
+        white-space: nowrap;
+        cursor: pointer;
+
+        &:hover {
+            border-color: var(--wpc--color-border-hover);
+        }
+
+        &[aria-pressed='true'] {
+            border-color: var(--wpc--color-text-strong);
+            background-color: var(--wpc--color-text-strong);
+            color: var(--wpc--color-background);
+        }
+
+        &:focus-visible {
+            @include focus-ring;
+        }
+    }
+
+    &__select-field {
+        display: flex;
+        flex-direction: column;
+        gap: var(--wpc--spacing-x-small);
+    }
+
+    &__label {
+        color: var(--wpc--color-text);
+        font-size: var(--wpc--font-size-small);
+        font-weight: var(--wpc--font-weight-medium);
+    }
+
+    &__control {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    &__marker {
+        position: absolute;
+        left: var(--wpc--spacing-medium);
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        pointer-events: none;
+    }
+
+    &__bar {
+        @include region-modifiers;
+
+        width: 5px;
+        height: step(1);
+        border-radius: var(--wpc--radius-sm);
+        background-color: var(--wpc-region);
+    }
+
+    &__select {
+        width: 100%;
+        min-height: step(3.25);
+        padding-inline: calc(var(--wpc--spacing-medium) * 3.25) calc(var(--wpc--spacing-medium) * 2.75);
+        border: 1px solid var(--wpc--color-border);
+        border-radius: var(--wpc--radius-md);
+        background-color: var(--wpc--color-surface);
+        color: var(--wpc--color-text-strong);
+        font: inherit;
+        font-size: var(--wpc--font-size-large);
+        font-weight: var(--wpc--font-weight-medium);
+        appearance: none;
+        cursor: pointer;
+
+        &:hover {
+            border-color: var(--wpc--color-border-hover);
+        }
+
+        &:focus-visible {
+            @include focus-ring;
+        }
+    }
+
+    &__chevron {
+        position: absolute;
+        right: var(--wpc--spacing-medium);
+        color: var(--wpc--color-text-strong);
+        pointer-events: none;
+    }
+
+    // Responsive: the select on phones, the tabs from tablet up
+    &--responsive &__tabs {
+        display: none;
+
+        @include above-mobile {
+            display: flex;
+        }
+    }
+
+    &--responsive &__select-field {
+        @include above-mobile {
+            display: none;
+        }
+    }
+}

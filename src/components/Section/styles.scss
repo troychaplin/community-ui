@@ -1,0 +1,35 @@
+@use '../../styles/mixins' as *;
+
+.wpc-section {
+    box-sizing: border-box;
+    width: 100%;
+    background-color: var(--wpc--color-background);
+
+    &--tint {
+        background-color: var(--wpc--color-surface-tint);
+    }
+
+    &--inverse {
+        @include inverse-roles;
+
+        background-color: var(--wpc--color-inverse-surface);
+    }
+
+    &--spacing-medium {
+        padding-block: var(--wpc--spacing-2x-large);
+    }
+
+    &--spacing-large {
+        padding-block: var(--wpc--spacing-3x-large);
+    }
+
+    &__inner {
+        @include container;
+
+        &--content {
+            max-width: calc(
+                var(--wpc--layout-content-size) + var(--wpc--root-padding-left) + var(--wpc--root-padding-right)
+            );
+        }
+    }
+}

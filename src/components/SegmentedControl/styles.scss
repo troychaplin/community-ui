@@ -1,0 +1,39 @@
+@use '../../styles/mixins' as *;
+
+.wpc-segmented-control {
+    display: inline-flex;
+    padding: var(--wpc--spacing-2x-small);
+    border: 1px solid var(--wpc--color-border);
+    border-radius: var(--wpc--radius-full);
+    background-color: var(--wpc--color-surface);
+
+    &__option {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--wpc--spacing-x-small);
+        min-height: step(2.25);
+        padding-inline: var(--wpc--spacing-medium);
+        border: 0;
+        border-radius: var(--wpc--radius-full);
+        background: transparent;
+        color: var(--wpc--color-text-strong);
+        font: inherit;
+        font-size: var(--wpc--font-size-small);
+        font-weight: var(--wpc--font-weight-medium);
+        white-space: nowrap;
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--wpc--color-surface-tint);
+        }
+
+        &[aria-pressed='true'] {
+            background-color: var(--wpc--color-text-strong);
+            color: var(--wpc--color-background);
+        }
+
+        &:focus-visible {
+            @include focus-ring;
+        }
+    }
+}

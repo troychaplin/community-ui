@@ -1,0 +1,111 @@
+@use '../../styles/wpc-variables' as *;
+@use '../../styles/mixins' as *;
+
+.wpc-slack-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--wpc--spacing-x-large);
+    box-sizing: border-box;
+    padding: var(--wpc--spacing-x-large);
+    border-radius: var(--wpc--radius-xl);
+    background-color: var(--wpc--color-primary-tint);
+
+    &__text {
+        display: flex;
+        flex-direction: column;
+        gap: var(--wpc--spacing-small);
+    }
+
+    &__eyebrow {
+        @include mono-label;
+
+        margin: 0;
+        color: var(--wpc--color-link);
+    }
+
+    &__title {
+        margin: 0;
+        font-size: var(--wpc--font-size-heading-small);
+    }
+
+    &__description {
+        margin: 0;
+        color: var(--wpc--color-text);
+        font-size: var(--wpc--font-size-medium);
+    }
+
+    &__preview {
+        display: flex;
+        flex-direction: column;
+        gap: var(--wpc--spacing-medium);
+        margin: 0;
+        padding: var(--wpc--spacing-large);
+        border-radius: var(--wpc--radius-lg);
+        background-color: var(--wpc--color-surface);
+        box-shadow: var(--wpc--shadow-raised);
+    }
+
+    &__channel {
+        color: var(--wpc--color-text-strong);
+        font-size: var(--wpc--font-size-small);
+        font-weight: var(--wpc--font-weight-bold);
+    }
+
+    &__messages {
+        @include reset-list;
+
+        display: flex;
+        flex-direction: column;
+        gap: var(--wpc--spacing-medium);
+    }
+
+    &__message {
+        @include region-modifiers;
+
+        display: flex;
+        gap: var(--wpc--spacing-small);
+
+        p {
+            margin: 0;
+        }
+    }
+
+    &__avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: step(2.25);
+        height: step(2.25);
+        border-radius: var(--wpc--radius-md);
+        background-color: var(--wpc-region-text);
+        color: var(--wpc--color-white);
+        font-size: var(--wpc--font-size-x-small);
+        font-weight: var(--wpc--font-weight-bold);
+    }
+
+    &__author {
+        color: var(--wpc--color-text-strong);
+        font-size: var(--wpc--font-size-small);
+        font-weight: var(--wpc--font-weight-bold);
+    }
+
+    &__time {
+        color: var(--wpc--color-text-muted);
+        font-size: var(--wpc--font-size-x-small);
+        font-weight: var(--wpc--font-weight-normal);
+    }
+
+    &__body {
+        color: var(--wpc--color-text);
+        font-size: var(--wpc--font-size-small);
+        line-height: var(--wpc--line-height-normal);
+    }
+
+    &__cta {
+        @include above-mobile {
+            align-self: flex-start;
+        }
+    }
+}

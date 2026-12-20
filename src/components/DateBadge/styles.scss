@@ -1,0 +1,67 @@
+@use '../../styles/mixins' as *;
+
+.wpc-date-badge {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--wpc--spacing-2x-small);
+    flex-shrink: 0;
+    border-radius: var(--wpc--radius-md);
+
+    &__month {
+        @include mono-label;
+
+        line-height: var(--wpc--line-height-flat);
+        letter-spacing: var(--wpc--letter-spacing-wider);
+    }
+
+    &__day {
+        font-family: var(--wpc--font-family-display);
+        font-weight: var(--wpc--font-weight-semibold);
+        line-height: var(--wpc--line-height-flat);
+    }
+
+    &--tint {
+        background-color: var(--wpc--color-surface-tint);
+
+        .wpc-date-badge__month {
+            color: var(--wpc--color-text-muted);
+        }
+
+        .wpc-date-badge__day {
+            color: var(--wpc--color-text-strong);
+        }
+    }
+
+    &--strong {
+        background-color: var(--wpc--color-text-strong);
+
+        .wpc-date-badge__month {
+            color: var(--wpc--color-background);
+            opacity: 0.7;
+        }
+
+        .wpc-date-badge__day {
+            color: var(--wpc--color-background);
+        }
+    }
+
+    &--medium {
+        width: step(3.5);
+        height: step(3.875);
+
+        .wpc-date-badge__day {
+            font-size: var(--wpc--font-size-2x-large);
+        }
+    }
+
+    &--large {
+        width: step(4);
+        height: step(4.5);
+
+        .wpc-date-badge__day {
+            font-size: var(--wpc--font-size-heading-small);
+        }
+    }
+}

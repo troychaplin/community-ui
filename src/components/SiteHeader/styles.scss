@@ -1,0 +1,99 @@
+@use '../../styles/wpc-variables' as *;
+@use '../../styles/mixins' as *;
+
+.wpc-site-header {
+    position: relative;
+    z-index: var(--wpc--z-100);
+
+    &__inner {
+        @include container;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--wpc--spacing-large);
+        min-height: step(4);
+
+        @include above-tablet {
+            min-height: step(5.25);
+        }
+    }
+
+    &__nav {
+        display: none;
+
+        @include above-tablet {
+            display: block;
+        }
+    }
+
+    &__links {
+        @include reset-list;
+
+        display: flex;
+        gap: var(--wpc--spacing-x-large);
+    }
+
+    &__link {
+        color: var(--wpc--color-text);
+        font-size: var(--wpc--font-size-medium);
+        text-decoration: none;
+        white-space: nowrap;
+
+        &:hover,
+        &--current {
+            color: var(--wpc--color-text-strong);
+        }
+
+        &--current {
+            text-decoration: underline;
+            text-decoration-color: var(--wpc--color-accent);
+            text-decoration-thickness: 2px;
+            text-underline-offset: 0.5em;
+        }
+
+        &:focus-visible {
+            @include focus-ring;
+        }
+    }
+
+    &__end {
+        display: flex;
+        align-items: center;
+        gap: var(--wpc--spacing-small);
+    }
+
+    &__cta {
+        display: none;
+
+        @include above-tablet {
+            display: inline-flex;
+        }
+    }
+
+    &__menu-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: step(2.5);
+        height: step(2.5);
+        padding: 0;
+        border: 0;
+        border-radius: var(--wpc--radius-full);
+        background-color: var(--wpc--color-surface-tint);
+        color: var(--wpc--color-text-strong);
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--wpc--color-border);
+        }
+
+        &:focus-visible {
+            @include focus-ring;
+        }
+
+        @include above-tablet {
+            display: none;
+        }
+    }
+}

@@ -1,0 +1,106 @@
+// Shared component mixins. Components load them with `@use '../../styles/mixins' as *;`.
+
+$wpc-regions: (bc, prairies, ontario, quebec, atlantic, north);
+
+// The small uppercase monospace label used for eyebrows, chips and meta
+@mixin mono-label {
+    font-family: var(--wpc--font-family-mono);
+    font-size: var(--wpc--font-size-x-small);
+    font-weight: var(--wpc--font-weight-normal);
+    line-height: var(--wpc--line-height-normal);
+    letter-spacing: var(--wpc--letter-spacing-wide);
+    text-transform: uppercase;
+}
+
+// Display type for titles that are not headings by element
+@mixin display-type($size: 'heading-medium') {
+    font-family: var(--wpc--font-family-display);
+    font-size: var(--wpc--font-size-#{$size});
+    font-weight: var(--wpc--font-weight-semibold);
+    line-height: var(--wpc--line-height-tight);
+    letter-spacing: var(--wpc--letter-spacing-tight);
+}
+
+// A dark section: re-declares the colour roles so everything inside follows with no props
+@mixin inverse-roles {
+    --wpc--color-heading: var(--wpc--color-inverse-text);
+    --wpc--color-text: var(--wpc--color-inverse-text-muted);
+    --wpc--color-text-strong: var(--wpc--color-inverse-text);
+    --wpc--color-text-muted: var(--wpc--color-inverse-text-subtle);
+    --wpc--color-background: var(--wpc--color-inverse-surface);
+    --wpc--color-surface: var(--wpc--color-inverse-fill);
+    --wpc--color-surface-tint: var(--wpc--color-inverse-fill);
+    --wpc--color-primary-tint: var(--wpc--color-inverse-fill);
+    --wpc--color-border: var(--wpc--color-inverse-border);
+    --wpc--color-border-hover: var(--wpc--color-inverse-border-strong);
+    --wpc--color-link: var(--wpc--color-inverse-accent);
+
+    color: var(--wpc--color-text);
+}
+
+// Restores the light roles inside a dark section (a white search field in the hero). Mirrors the
+// role values in c2b.config.json; keep the two in step.
+@mixin default-roles {
+    --wpc--color-heading: var(--wpc--color-navy-950);
+    --wpc--color-text: var(--wpc--color-neutral-600);
+    --wpc--color-text-strong: var(--wpc--color-navy-950);
+    --wpc--color-text-muted: var(--wpc--color-neutral-500);
+    --wpc--color-background: var(--wpc--color-white);
+    --wpc--color-surface: var(--wpc--color-white);
+    --wpc--color-surface-tint: var(--wpc--color-neutral-100);
+    --wpc--color-primary-tint: var(--wpc--color-blue-50);
+    --wpc--color-border: var(--wpc--color-neutral-200);
+    --wpc--color-border-hover: var(--wpc--color-neutral-300);
+    --wpc--color-link: var(--wpc--color-blue-600);
+
+    color: var(--wpc--color-text);
+}
+
+// `&--region-{name}` modifiers that set the region's three colours as local properties:
+// --wpc-region (lines and dots), --wpc-region-text and --wpc-region-tint
+@mixin region-modifiers {
+    @each $region in $wpc-regions {
+        &--region-#{$region} {
+            --wpc-region: var(--wpc--color-region-#{$region});
+            --wpc-region-text: var(--wpc--color-region-#{$region}-text);
+            --wpc-region-tint: var(--wpc--color-region-#{$region}-tint);
+        }
+    }
+}
+
+// The page's wide content column with the root side padding
+@mixin container {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: calc(
+        var(--wpc--layout-wide-size) + var(--wpc--root-padding-left) + var(--wpc--root-padding-right)
+    );
+    margin-inline: auto;
+    padding-inline: var(--wpc--root-padding-left) var(--wpc--root-padding-right);
+}
+
+@mixin reset-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+// Makes a link's hit area cover its positioned card
+@mixin stretched-link {
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+    }
+}
+
+@mixin focus-ring {
+    outline: 2px solid var(--wpc--color-focus);
+    outline-offset: 2px;
+}
+
+// Sizes in multiples of the 1rem medium spacing step (48px controls, 28px avatars…)
+@function step($multiple) {
+    @return calc(var(--wpc--spacing-medium) * #{$multiple});
+}

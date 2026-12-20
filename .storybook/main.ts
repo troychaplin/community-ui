@@ -26,7 +26,7 @@ const config: StorybookConfig = {
             method: 'alphabetical',
             order: [
                 'Overview',
-                ['About', 'Stylebook', ['Colors', 'Typography', 'Spacing', 'Effects', 'Content Flow']],
+                ['About', 'Stylebook', ['Colors', 'Typography', 'Spacing', 'Effects', 'Content Flow'], 'Templates'],
                 'Components',
                 '*',
             ],

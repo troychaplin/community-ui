@@ -1,0 +1,24 @@
+.wpc-select-field {
+    &__wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    &__select {
+        padding-inline-end: calc(var(--wpc--spacing-medium) * 2.5);
+        appearance: none;
+        cursor: pointer;
+
+        option {
+            color: var(--wpc--color-navy-950);
+        }
+    }
+
+    &__chevron {
+        position: absolute;
+        right: var(--wpc--spacing-medium);
+        color: var(--wpc--color-text-muted);
+        pointer-events: none;
+    }
+}

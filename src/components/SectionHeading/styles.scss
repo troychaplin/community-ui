@@ -1,0 +1,51 @@
+@use '../../styles/wpc-variables' as *;
+@use '../../styles/mixins' as *;
+
+.wpc-section-heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wpc--spacing-large);
+
+    @include above-mobile {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+    }
+
+    &__text {
+        display: flex;
+        flex-direction: column;
+        gap: var(--wpc--spacing-small);
+        max-width: calc(var(--wpc--layout-content-size) * 0.8);
+    }
+
+    &__eyebrow {
+        @include mono-label;
+
+        margin: 0;
+        color: var(--wpc--color-link);
+    }
+
+    &__title {
+        margin: 0;
+
+        &--h2 {
+            font-size: var(--wpc--font-size-heading-medium);
+        }
+
+        &--h3 {
+            font-size: var(--wpc--font-size-heading-small);
+        }
+    }
+
+    &__description {
+        margin: 0;
+        color: var(--wpc--color-text);
+        font-size: var(--wpc--font-size-large);
+        line-height: var(--wpc--line-height-normal);
+    }
+
+    &__action {
+        flex-shrink: 0;
+    }
+}

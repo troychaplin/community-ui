@@ -77,6 +77,7 @@
             "primary-tint": { "value": "var(--wpc--color-blue-50)", "cssOnly": true },
             "accent": { "value": "var(--wpc--color-red-500)", "cssOnly": true },
             "focus": { "value": "var(--wpc--color-blue-600)", "cssOnly": true },
+            "link": { "value": "var(--wpc--color-blue-600)", "cssOnly": true },
 
             "heading": { "value": "var(--wpc--color-navy-950)", "cssOnly": true },
             "text": { "value": "var(--wpc--color-neutral-600)", "cssOnly": true },
@@ -96,6 +97,7 @@
             "inverse-text-muted": { "value": "rgb(255 255 255 / 0.72)", "cssOnly": true },
             "inverse-text-subtle": { "value": "rgb(255 255 255 / 0.55)", "cssOnly": true },
             "inverse-border": { "value": "rgb(255 255 255 / 0.12)", "cssOnly": true },
+            "inverse-border-strong": { "value": "rgb(255 255 255 / 0.28)", "cssOnly": true },
             "inverse-fill": { "value": "rgb(255 255 255 / 0.08)", "cssOnly": true },
             "inverse-accent": { "value": "var(--wpc--color-blue-300)", "cssOnly": true },
             "inverse-positive": { "value": "var(--wpc--color-teal-300)", "cssOnly": true },

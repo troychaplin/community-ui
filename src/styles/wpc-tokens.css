@@ -42,6 +42,7 @@
   --wpc--color-primary-tint: var(--wpc--color-blue-50);
   --wpc--color-accent: var(--wpc--color-red-500);
   --wpc--color-focus: var(--wpc--color-blue-600);
+  --wpc--color-link: var(--wpc--color-blue-600);
   --wpc--color-heading: var(--wpc--color-navy-950);
   --wpc--color-text: var(--wpc--color-neutral-600);
   --wpc--color-text-strong: var(--wpc--color-navy-950);
@@ -58,6 +59,7 @@
   --wpc--color-inverse-text-muted: rgb(255 255 255 / 0.72);
   --wpc--color-inverse-text-subtle: rgb(255 255 255 / 0.55);
   --wpc--color-inverse-border: rgb(255 255 255 / 0.12);
+  --wpc--color-inverse-border-strong: rgb(255 255 255 / 0.28);
   --wpc--color-inverse-fill: rgb(255 255 255 / 0.08);
   --wpc--color-inverse-accent: var(--wpc--color-blue-300);
   --wpc--color-inverse-positive: var(--wpc--color-teal-300);
