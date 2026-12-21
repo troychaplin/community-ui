@@ -24,15 +24,16 @@ docs/components/component-name.md
 ```
 
 - Named exports only: the component and its `ComponentNameProps` interface. No default exports.
+- **Publishing a new component:** export it, with its props type and any other public types, from [`src/index.ts`](../../src/index.ts) under its group, and add an `_Added_` entry under `## [Unreleased]` in [`CHANGELOG.mdx`](../../CHANGELOG.mdx). The per-component import (`@troychaplin/community-ui/ComponentName`) needs nothing more: the build picks up every folder with an `index.ts`, so a missing barrel drops the component from the package.
 - Subcomponents attach with `Object.assign` and set an explicit `displayName` (`Card.Header`).
 
 ### Styling
 
 - Global SCSS imported in the TSX (`import './styles.scss'`), with BEM classes prefixed `wpc-`: `wpc-block`, `wpc-block--modifier`, `wpc-block__element`.
-- Every visual value comes from a `--wpc--*` token. If a value has no token, add it to `c2b.config.json` and run `pnpm tokens`. Never edit the generated `src/styles/wpc-*` files.
-- Breakpoints use the generated mixins, mobile-first: `@use '../../styles/wpc-variables' as *;` then `@include above-mobile { … }` / `above-tablet` (600px / 960px, from the `viewport` tokens).
+- Every visual value comes from a `--wpc--*` token. If a value has no token, add it to `c2b.config.json` and run `pnpm tokens`. Never edit the generated files in `src/styles/c2b/`.
+- Breakpoints use the generated mixins, mobile-first: `@use '../../styles/c2b/wpc-variables' as *;` then `@include above-mobile { … }` / `above-tablet` (600px / 960px, from the `viewport` tokens).
 - Modifier classes for a token scale are generated from the `$wpc-spacing` and `$wpc-radius` maps, so new token steps get classes with no component edit.
-- Global styles live in `src/styles/main.scss`, imported once by `.storybook/preview.ts`: modern-normalize, the generated tokens, `base/*` (focus, selection, alignment widths, `.sr-only`) and the generated base, layout and typography CSS.
+- Global styles live in `src/styles/main.scss`, imported once by `.storybook/preview.ts` and by `src/index.ts` for the package's `styles.css`: modern-normalize, the generated tokens, `base/*` (focus, selection, alignment widths, `.sr-only`) and the generated base, layout and typography CSS.
 
 ### Colours
 
@@ -48,7 +49,7 @@ docs/components/component-name.md
 
 ### Links and client code
 
-- Components never import a router. Links render `Link` from [`src/components/LinkProvider`](../../src/components/LinkProvider/), a plain `<a>` by default; an app hands it its router's link component through `LinkProvider`. That keeps components working in Storybook, c2b and any app. `'use client'` marks components with state, effects or context, for any Server Components consumer.
+- Components never import a router. Links render `Link` from [`src/components/LinkProvider`](../../src/components/LinkProvider/), a plain `<a>` by default; an app hands it its router's link component through `LinkProvider`. That keeps components working in Storybook, c2b and any app. `'use client'` is the first line of any component with state, effects or context, so it can be imported from a Next.js Server Component. The build keeps the directive on every file that contains such a module, and `pnpm test:package` fails if one goes missing.
 - Interactive components are controlled (`value` + `onChange`) and hold no state. A small wrapper in the story owns the state.
 - Components take their user-facing strings as props with English defaults, so a consumer can pass translations.
 

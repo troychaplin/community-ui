@@ -1,4 +1,4 @@
-import { wpcTokenKeys } from '../styles/wpc-tokens';
+import { wpcTokenKeys } from '../styles/c2b/wpc-tokens';
 
 // Shared prop option sets. Derive prop types from them with `keyof typeof` so the two can't drift.
 

@@ -9,7 +9,7 @@ permissions:
 
 jobs:
     build:
-        name: Lint, Typecheck & Build Storybook
+        name: Lint, Typecheck, Build & Test
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4
@@ -22,7 +22,19 @@ jobs:
                   cache: pnpm
 
             - run: pnpm install --frozen-lockfile
+            - name: Check generated sources
+              run: |
+                  pnpm tokens
+                  changes=$(git status --porcelain -- src/styles/c2b public/fonts.css)
+                  if [ -n "$changes" ]; then
+                      echo "$changes"
+                      echo "::error::Run pnpm tokens and commit the regenerated files."
+                      exit 1
+                  fi
 
             - run: pnpm lint
             - run: pnpm typecheck
+            - run: pnpm build
+            # The package test and size budgets, against the build
+            - run: pnpm test
             - run: pnpm build-storybook

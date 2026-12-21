@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "allowJs": false,
+    "rootDir": "."
+  },
+  "include": ["src"],
+  "exclude": ["src/stories", "**/*.stories.tsx", "**/*.stories.ts", "**/*.test.ts", "**/*.test.tsx"]
+}

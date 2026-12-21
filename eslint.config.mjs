@@ -40,6 +40,13 @@ export default defineConfig([
             'jsx-a11y/no-redundant-roles': ['error', { nav: ['navigation'], ul: ['list'], ol: ['list'] }],
         },
     },
+    {
+        // Build, test and release scripts run in Node
+        files: ['scripts/**/*.{mjs,ts}', '*.{mjs,ts}'],
+        languageOptions: {
+            globals: globals.node,
+        },
+    },
     ...storybook.configs['flat/recommended'],
-    globalIgnores(['.c2b/', 'storybook-static/']),
+    globalIgnores(['.c2b/', 'dist/', 'storybook-static/']),
 ]);

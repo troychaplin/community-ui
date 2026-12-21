@@ -1,9 +1,12 @@
 {
+    "$schema": "./node_modules/@troychaplin/component2block/schema/c2b.v1.json",
     "prefix": "wpc",
 
     "output": {
-        "srcDir": "src/styles",
-        "outputDir": ".c2b",
+        "srcDir": "src/styles/c2b",
+        "outputDir": "dist/styles",
+        "wpTheme": ".c2b",
+        "fontsDir": "public/fonts",
         "themeable": false,
         "emitScssAlongside": false,
         "emitAggregate": false,
@@ -123,9 +126,23 @@
         },
 
         "fontFamily": {
-            "sans": "'Geist Variable', 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
-            "display": "'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Geist Variable', 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif",
-            "mono": "'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+            "sans": {
+                "name": "Geist",
+                "value": "'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+                "fontFace": [{ "weight": "100 900", "style": "normal", "src": "geist-latin-wght-normal.woff2" }]
+            },
+            "display": {
+                "name": "Bricolage Grotesque",
+                "value": "'Bricolage Grotesque', 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif",
+                "fontFace": [
+                    { "weight": "200 800", "style": "normal", "src": "bricolage-grotesque-latin-wght-normal.woff2" }
+                ]
+            },
+            "mono": {
+                "name": "Geist Mono",
+                "value": "'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace",
+                "fontFace": [{ "weight": "100 900", "style": "normal", "src": "geist-mono-latin-wght-normal.woff2" }]
+            }
         },
 
         "fontWeight": {
