@@ -1,0 +1,194 @@
+@use '../../styles/wpc-variables' as *;
+@use '../../styles/mixins' as *;
+
+.wpc-group-hero {
+    @include inverse-roles;
+    @include region-modifiers;
+
+    position: relative;
+    overflow: hidden;
+    padding-block-end: var(--wpc--spacing-2x-large);
+    background: radial-gradient(
+        ellipse at 85% 10%,
+        color-mix(in srgb, var(--wpc-region-text) 60%, var(--wpc--color-inverse-surface)) 0%,
+        var(--wpc--color-inverse-surface) 55%
+    );
+
+    &__watermark {
+        position: absolute;
+        top: step(4);
+        right: calc(var(--wpc--spacing-large) * -1);
+        font-family: var(--wpc--font-family-display);
+        font-size: clamp(10rem, 30vw, 26rem);
+        font-weight: var(--wpc--font-weight-extrabold);
+        line-height: var(--wpc--line-height-flat);
+        letter-spacing: var(--wpc--letter-spacing-tighter);
+        color: color-mix(in srgb, var(--wpc--color-white) 4%, transparent);
+        pointer-events: none;
+        user-select: none;
+    }
+
+    &__inner {
+        @include container;
+
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: var(--wpc--spacing-x-large);
+        padding-block-start: var(--wpc--spacing-large);
+
+        @include above-tablet {
+            padding-block-start: var(--wpc--spacing-x-large);
+        }
+    }
+
+    &__main {
+        display: grid;
+        gap: var(--wpc--spacing-2x-large);
+
+        @include above-tablet {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 26.25rem);
+            align-items: start;
+        }
+    }
+
+    &__copy {
+        display: flex;
+        flex-direction: column;
+        gap: var(--wpc--spacing-large);
+        max-width: 40rem;
+    }
+
+    &__badges {
+        @include reset-list;
+
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--wpc--spacing-x-small);
+    }
+
+    &__badge {
+        @include mono-label;
+
+        display: inline-flex;
+        align-items: center;
+        gap: var(--wpc--spacing-x-small);
+        min-height: step(1.75);
+        padding-inline: var(--wpc--spacing-small);
+        border-radius: var(--wpc--radius-full);
+        white-space: nowrap;
+
+        &--region {
+            --wpc-badge: var(--wpc-region);
+
+            background-color: color-mix(in srgb, var(--wpc-badge) 18%, transparent);
+            color: color-mix(in srgb, var(--wpc-badge) 45%, var(--wpc--color-white));
+        }
+
+        &--positive {
+            --wpc-badge: var(--wpc--color-inverse-positive);
+
+            background-color: color-mix(in srgb, var(--wpc-badge) 14%, transparent);
+            color: var(--wpc-badge);
+        }
+
+        &--neutral {
+            background-color: var(--wpc--color-surface);
+            color: var(--wpc--color-text);
+        }
+    }
+
+    &__badge-dot {
+        width: step(0.5);
+        height: step(0.5);
+        flex-shrink: 0;
+        border-radius: var(--wpc--radius-full);
+        background-color: var(--wpc-badge);
+    }
+
+    &__identity {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--wpc--spacing-medium) var(--wpc--spacing-large);
+    }
+
+    &__code {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: step(4);
+        height: step(4);
+        border-radius: var(--wpc--radius-lg);
+        background-color: var(--wpc-region-text);
+        color: var(--wpc--color-white);
+        font-family: var(--wpc--font-family-display);
+        font-size: var(--wpc--font-size-2x-large);
+        font-weight: var(--wpc--font-weight-bold);
+
+        @include above-tablet {
+            width: step(5.5);
+            height: step(5.5);
+            border-radius: var(--wpc--radius-xl);
+            font-size: var(--wpc--font-size-heading-small);
+        }
+    }
+
+    &__title {
+        margin: 0;
+        font-size: var(--wpc--font-size-heading-large);
+        line-height: var(--wpc--line-height-flat);
+        letter-spacing: var(--wpc--letter-spacing-tighter);
+    }
+
+    &__description {
+        margin: 0;
+        color: var(--wpc--color-text);
+        font-size: var(--wpc--font-size-large);
+        line-height: var(--wpc--line-height-relaxed);
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--wpc--spacing-small);
+    }
+
+    &__aside {
+        display: none;
+
+        @include above-tablet {
+            display: block;
+        }
+    }
+
+    &__stats {
+        @include reset-list;
+
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--wpc--spacing-large);
+        padding-block-start: var(--wpc--spacing-x-large);
+        border-block-start: 1px solid var(--wpc--color-border);
+
+        @include above-tablet {
+            display: flex;
+            gap: 0;
+            margin-block-start: var(--wpc--spacing-medium);
+        }
+    }
+
+    &__stat {
+        @include above-tablet {
+            flex: 1;
+            padding-inline: var(--wpc--spacing-large);
+            border-inline-start: 1px solid var(--wpc--color-border);
+
+            &:first-child {
+                padding-inline-start: 0;
+                border-inline-start: 0;
+            }
+        }
+    }
+}

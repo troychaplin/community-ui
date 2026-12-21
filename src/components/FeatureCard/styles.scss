@@ -1,0 +1,123 @@
+@use '../../styles/wpc-variables' as *;
+@use '../../styles/mixins' as *;
+
+.wpc-feature-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--wpc--spacing-small);
+    box-sizing: border-box;
+    height: 100%;
+    padding: var(--wpc--spacing-large);
+    border-radius: var(--wpc--radius-lg);
+
+    &--tint {
+        background-color: var(--wpc--color-surface-tint);
+
+        .wpc-feature-card__icon {
+            background-color: var(--wpc--color-surface);
+        }
+
+        .wpc-feature-card__title {
+            font-family: var(--wpc--font-family-sans);
+            font-size: var(--wpc--font-size-x-large);
+            letter-spacing: var(--wpc--letter-spacing-normal);
+        }
+    }
+
+    &--outline {
+        border: 1px solid var(--wpc--color-border);
+        background-color: var(--wpc--color-surface);
+
+        .wpc-feature-card__icon {
+            background-color: var(--wpc--color-primary-tint);
+        }
+
+        .wpc-feature-card__title {
+            font-size: var(--wpc--font-size-2x-large);
+        }
+    }
+
+    &--linked {
+        transition:
+            border-color var(--wpc--transition-fast),
+            box-shadow var(--wpc--transition-fast);
+
+        &:hover {
+            border-color: var(--wpc--color-border-hover);
+            box-shadow: var(--wpc--shadow-raised);
+        }
+
+        &:focus-within {
+            @include focus-ring;
+        }
+    }
+
+    &__icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: step(2.75);
+        height: step(2.75);
+        border-radius: var(--wpc--radius-md);
+        color: var(--wpc--color-primary);
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        gap: var(--wpc--spacing-x-small);
+        flex: 1;
+    }
+
+    &__title {
+        margin: 0;
+        line-height: var(--wpc--line-height-snug);
+    }
+
+    &__description {
+        margin: 0;
+        color: var(--wpc--color-text);
+        font-size: var(--wpc--font-size-small);
+        line-height: var(--wpc--line-height-normal);
+    }
+
+    &__link {
+        @include stretched-link;
+
+        margin-block-start: var(--wpc--spacing-2x-small);
+
+        &:focus-visible {
+            outline: none;
+        }
+    }
+
+    // On phones a linked outline card is a row: icon, text, arrow
+    @include below-mobile {
+        &--outline.wpc-feature-card--linked {
+            flex-direction: row;
+            align-items: center;
+            gap: var(--wpc--spacing-medium);
+            padding: var(--wpc--spacing-medium);
+
+            .wpc-feature-card__title {
+                font-size: var(--wpc--font-size-large);
+            }
+
+            .wpc-feature-card__link {
+                margin: 0;
+            }
+
+            // Still read by screen readers; the arrow alone shows on screen
+            .wpc-feature-card__link-label {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+        }
+    }
+}

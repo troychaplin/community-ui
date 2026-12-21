@@ -1,0 +1,109 @@
+@use '../../styles/mixins' as *;
+
+.wpc-next-meetup {
+    @include default-roles;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--wpc--spacing-large);
+    box-sizing: border-box;
+    padding: calc(var(--wpc--spacing-large) + var(--wpc--spacing-2x-small));
+    border: 1px solid var(--wpc--color-border);
+    border-radius: var(--wpc--radius-xl);
+    background-color: var(--wpc--color-surface);
+
+    &--elevated {
+        border-color: transparent;
+        box-shadow: var(--wpc--shadow-overlay);
+    }
+
+    &__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--wpc--spacing-small);
+    }
+
+    &__eyebrow {
+        @include mono-label;
+
+        margin: 0;
+        color: var(--wpc--color-link);
+    }
+
+    &__countdown {
+        color: var(--wpc--color-text-muted);
+        font-size: var(--wpc--font-size-small);
+    }
+
+    &__summary {
+        display: flex;
+        align-items: center;
+        gap: var(--wpc--spacing-medium);
+    }
+
+    &__title {
+        margin: 0;
+        font-size: var(--wpc--font-size-2x-large);
+        line-height: var(--wpc--line-height-snug);
+    }
+
+    &__link {
+        color: var(--wpc--color-heading);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--wpc--color-heading);
+            text-decoration: underline;
+            text-underline-offset: 0.15em;
+        }
+
+        &:focus-visible {
+            @include focus-ring;
+        }
+    }
+
+    &__details {
+        @include reset-list;
+
+        display: flex;
+        flex-direction: column;
+        gap: var(--wpc--spacing-small);
+        padding-block: var(--wpc--spacing-medium);
+        border-block: 1px solid var(--wpc--color-border);
+    }
+
+    &__detail {
+        display: flex;
+        align-items: center;
+        gap: var(--wpc--spacing-small);
+        color: var(--wpc--color-text);
+        font-size: var(--wpc--font-size-small);
+    }
+
+    &__detail-icon {
+        color: var(--wpc--color-text-muted);
+    }
+
+    &__people {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--wpc--spacing-small);
+    }
+
+    &__going {
+        color: var(--wpc--color-text-muted);
+        font-size: var(--wpc--font-size-small);
+    }
+
+    &__actions {
+        display: flex;
+        gap: var(--wpc--spacing-small);
+    }
+
+    &__calendar {
+        flex-shrink: 0;
+        padding-inline: var(--wpc--spacing-medium);
+    }
+}

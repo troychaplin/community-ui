@@ -1,0 +1,35 @@
+@use '../../styles/mixins' as *;
+
+.wpc-avatar {
+    @include region-modifiers;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    border-radius: var(--wpc--radius-full);
+    // The darker text colour keeps white initials readable on every region
+    background-color: var(--wpc-region-text, var(--wpc--color-primary));
+    color: var(--wpc--color-white);
+    font-weight: var(--wpc--font-weight-bold);
+    line-height: var(--wpc--line-height-flat);
+
+    &--small {
+        width: step(1.75);
+        height: step(1.75);
+        font-size: calc(var(--wpc--font-size-x-small) * 0.9);
+    }
+
+    &--medium {
+        width: step(2.75);
+        height: step(2.75);
+        font-size: var(--wpc--font-size-small);
+    }
+
+    &--large {
+        width: step(3.5);
+        height: step(3.5);
+        font-size: var(--wpc--font-size-medium);
+    }
+}
