@@ -6,7 +6,7 @@ import './styles.scss';
 
 export interface GroupHeroBadge {
     label: ReactNode;
-    /** `region` takes the group's line colour, `positive` is for a good status like "Active chapter" */
+    /** `region` takes the group's line colour, `positive` is for a good status like "Active group" */
     tone?: 'region' | 'positive' | 'neutral';
 }
 

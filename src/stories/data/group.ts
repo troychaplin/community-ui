@@ -21,8 +21,7 @@ export const groupHero: Pick<GroupHeroProps, 'code' | 'title' | 'region' | 'badg
     region: 'ontario',
     badges: [
         { label: 'Ontario line', tone: 'region' },
-        { label: 'Active chapter', tone: 'positive' },
-        { label: 'EN · FR' },
+        { label: 'Active group', tone: 'positive' },
     ],
     description:
         'Connecting Ottawa developers, designers, site owners and beginners since 2011. Monthly workshops, presentation evenings and informal coffee hours to learn, troubleshoot and build better web experiences together.',
