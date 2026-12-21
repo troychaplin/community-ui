@@ -43,7 +43,7 @@ export const Quebec: Story = {
         code: 'YUL',
         title: 'WordPress Montréal',
         region: 'quebec',
-        badges: [{ label: 'Ligne Québec', tone: 'region' }, { label: 'FR · EN' }],
+        badges: [{ label: 'Québec line', tone: 'region' }, { label: 'Hybrid' }],
         aside: undefined,
     },
 };
