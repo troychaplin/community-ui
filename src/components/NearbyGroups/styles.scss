@@ -1,0 +1,177 @@
+@use '../../styles/wpc-variables' as *;
+@use '../../styles/mixins' as *;
+
+// Station and line sizes. The line runs through the centre of each station.
+$station: step(1.75);
+$station-current: step(2.25);
+$line: 6px;
+
+.wpc-nearby-groups {
+    @include reset-list;
+
+    display: flex;
+    flex-direction: column;
+
+    @include above-tablet {
+        display: grid;
+        grid-auto-columns: minmax(0, 1fr);
+        grid-auto-flow: column;
+    }
+
+    &__stop {
+        @include region-modifiers;
+
+        position: relative;
+        display: grid;
+        grid-template-columns: $station-current minmax(0, 1fr);
+        align-items: center;
+        gap: var(--wpc--spacing-medium);
+        padding-block-end: var(--wpc--spacing-medium);
+
+        // This stop's stretch of line, in its region's colour
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: calc(#{$station-current} / 2 - #{$line} / 2);
+            width: $line;
+            background-color: var(--wpc-region);
+        }
+
+        &:first-child::before {
+            top: 50%;
+        }
+
+        &:last-child {
+            padding-block-end: 0;
+
+            &::before {
+                bottom: 50%;
+            }
+        }
+
+        @include above-tablet {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--wpc--spacing-small);
+            padding-block-end: 0;
+            padding-inline: calc(var(--wpc--spacing-large) / 2);
+
+            &::before {
+                top: calc(#{$station} / 2 - #{$line} / 2);
+                right: 0;
+                bottom: auto;
+                left: 0;
+                width: auto;
+                height: $line;
+                border-radius: calc(#{$line} / 2);
+            }
+
+            &:first-child::before {
+                top: calc(#{$station} / 2 - #{$line} / 2);
+                left: 50%;
+            }
+
+            &:last-child::before {
+                right: 50%;
+                bottom: auto;
+            }
+        }
+    }
+
+    &__station {
+        position: relative;
+        justify-self: center;
+        box-sizing: border-box;
+        width: $station;
+        height: $station;
+        border: 5px solid var(--wpc-region);
+        border-radius: var(--wpc--radius-full);
+        background-color: var(--wpc--color-background);
+    }
+
+    &__card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: var(--wpc--spacing-2x-small);
+        box-sizing: border-box;
+        width: 100%;
+        padding: var(--wpc--spacing-large);
+        border: 1px solid var(--wpc--color-border);
+        border-radius: var(--wpc--radius-lg);
+        background-color: var(--wpc--color-surface);
+        transition:
+            border-color var(--wpc--transition-fast),
+            box-shadow var(--wpc--transition-fast);
+
+        &:has(.wpc-nearby-groups__link:hover) {
+            border-color: var(--wpc--color-border-hover);
+            box-shadow: var(--wpc--shadow-raised);
+        }
+
+        &:focus-within {
+            @include focus-ring;
+        }
+    }
+
+    &__code {
+        margin-block-end: var(--wpc--spacing-2x-small);
+        font-family: var(--wpc--font-family-display);
+        font-size: var(--wpc--font-size-heading-small);
+        font-weight: var(--wpc--font-weight-bold);
+        line-height: var(--wpc--line-height-flat);
+        color: var(--wpc--color-text-strong);
+    }
+
+    &__name {
+        margin: 0;
+        font-family: var(--wpc--font-family-sans);
+        font-size: var(--wpc--font-size-medium);
+        font-weight: var(--wpc--font-weight-semibold);
+        letter-spacing: var(--wpc--letter-spacing-normal);
+        line-height: var(--wpc--line-height-snug);
+    }
+
+    &__link {
+        @include stretched-link;
+
+        color: var(--wpc--color-heading);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--wpc--color-heading);
+        }
+
+        &:focus-visible {
+            outline: none;
+        }
+    }
+
+    &__meta {
+        color: var(--wpc--color-text-muted);
+        font-size: var(--wpc--font-size-small);
+    }
+
+    // The group whose page this is: a bigger, filled station and a dark card
+    &__stop--current &__station {
+        width: $station-current;
+        height: $station-current;
+        border: 6px solid var(--wpc--color-background);
+        background-color: var(--wpc-region-text);
+        box-shadow: 0 0 0 2px var(--wpc-region-text);
+
+        @include above-tablet {
+            margin-block-start: calc((#{$station} - #{$station-current}) / 2);
+        }
+    }
+
+    &__stop--current &__card {
+        @include inverse-roles;
+
+        border-color: var(--wpc--color-inverse-surface);
+        background-color: var(--wpc--color-inverse-surface);
+    }
+}
