@@ -93,9 +93,9 @@ export const wpcTokens = {
         x3Large: 'clamp(3rem, 8vw, 7rem)'
     },
     fontFamily: {
-        sans: '\'Geist Variable\', \'Geist\', system-ui, -apple-system, \'Segoe UI\', Roboto, \'Helvetica Neue\', Arial, sans-serif',
-        display: '\'Bricolage Grotesque Variable\', \'Bricolage Grotesque\', \'Geist Variable\', \'Geist\', system-ui, -apple-system, \'Segoe UI\', sans-serif',
-        mono: '\'Geist Mono Variable\', \'Geist Mono\', ui-monospace, SFMono-Regular, Menlo, Consolas, \'Liberation Mono\', monospace'
+        sans: '\'Geist\', system-ui, -apple-system, \'Segoe UI\', Roboto, \'Helvetica Neue\', Arial, sans-serif',
+        display: '\'Bricolage Grotesque\', \'Geist\', system-ui, -apple-system, \'Segoe UI\', sans-serif',
+        mono: '\'Geist Mono\', ui-monospace, SFMono-Regular, Menlo, Consolas, \'Liberation Mono\', monospace'
     },
     fontSize: {
         xSmall: 'clamp(0.6875rem, 0.6875rem + ((1vw - 0.2rem) * 0.104), 0.75rem)',

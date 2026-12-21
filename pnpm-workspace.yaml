@@ -1,6 +1,9 @@
 allowBuilds:
   '@parcel/watcher': false
   esbuild: false
+# Our own packages ship together, so a fresh release of one is installable at once
+minimumReleaseAgeExclude:
+  - '@troychaplin/*'
 # eslint-plugin-react 7.37.5 and eslint-plugin-jsx-a11y 6.10.2 are the latest releases and still
 # declare ESLint 9 at most, but they run on ESLint 10: neither calls the context methods ESLint 10
 # removed, in the rules eslint.config.mjs turns on (with the React version set

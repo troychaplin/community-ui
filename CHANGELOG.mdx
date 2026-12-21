@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+Add each change as a list item under its release, starting with one of these keywords:
+
+- _Added_: for new features.
+- _Breaking_: for higher visibility of breaking changes
+- _Changed_: for changes in existing functionality.
+- _Deprecated_: for soon-to-be removed features.
+- _Removed_: for now removed features.
+- _Fixed_: for any bug fixes.
+- _Security_: in case of vulnerabilities.
+
+## [Unreleased]
+
+- _Added_ Published to npm as `@troychaplin/community-ui`, for React 18 and 19. Import components from the package root or one at a time (`@troychaplin/community-ui/Button`), in ESM or CommonJS, with TypeScript types for both.
+- _Added_ `styles.css`, the bundled stylesheet with the design tokens, base styles, layout classes, fonts and every component's CSS. The layers are also published on their own as `tokens.css`, `base-styles.css`, `layout.css`, `typography.css` and `fonts.css`, and each component's CSS as `Button.css` (and `Button.scss`).
+- _Changed_ Geist, Geist Mono and Bricolage Grotesque are now self-hosted from `public/fonts` through component2block instead of Fontsource, and ship with the package. Each font is its Latin subset, which covers English and French. The font stacks now name them `Geist`, `Geist Mono` and `Bricolage Grotesque`.
+- _Changed_ Upgraded to component2block 0.10.0. Its generated files moved from `src/styles/` to `src/styles/c2b/`.

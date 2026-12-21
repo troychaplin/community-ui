@@ -4,6 +4,8 @@ import remarkGfm from 'remark-gfm';
 const config: StorybookConfig = {
     stories: ['../src/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
     addons: [
+        // preview.ts owns layer order through main.scss. Let the preset handle fonts only.
+        { name: '@troychaplin/component2block/preset', options: { layers: [] } },
         {
             name: '@storybook/addon-docs',
             options: {
@@ -17,6 +19,7 @@ const config: StorybookConfig = {
         '@storybook/addon-a11y',
         '@storybook/addon-mcp',
     ],
+    // public/fonts also ships in the npm package, through component2block's font copy
     staticDirs: ['../public'],
     // Storybook 11 sorts the sidebar from here; it no longer reads `parameters.options.storySort`
     // in preview.ts. The first entry is the page Storybook opens on, so Overview/About leads.
@@ -26,7 +29,7 @@ const config: StorybookConfig = {
             method: 'alphabetical',
             order: [
                 'Overview',
-                ['About', 'Stylebook', ['Colors', 'Typography', 'Spacing', 'Effects', 'Content Flow'], 'Templates'],
+                ['About', 'Changelog', 'Stylebook', ['Colors', 'Typography', 'Spacing', 'Effects', 'Content Flow'], 'Templates'],
                 'Components',
                 '*',
             ],

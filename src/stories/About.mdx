@@ -6,6 +6,21 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 A React component library, built and documented in Storybook. Design tokens come from `c2b.config.json` through [component2block](https://www.npmjs.com/package/@troychaplin/component2block), so every component reads the same `--wpc--*` custom properties.
 
+## Installation
+
+```sh
+pnpm add @troychaplin/community-ui
+```
+
+Import the stylesheet once, near the top of your app, then use the components. React 18 or 19 is a peer dependency.
+
+```tsx
+import '@troychaplin/community-ui/styles.css';
+import { Button } from '@troychaplin/community-ui';
+```
+
+Each component can also be imported on its own (`@troychaplin/community-ui/Button`). The repository's README covers routing with `LinkProvider`, the individual stylesheets and the token values in JavaScript.
+
 ## Overview
 
 - **Stylebook**: the design tokens from `c2b.config.json`: colors, typography, spacing, radius and shadows, and how headings, paragraphs and lists flow in a content area. These pages read the config directly, so they update as the tokens change.

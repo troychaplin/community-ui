@@ -35,3 +35,6 @@ yarn-error.log*
 
 # component2block WordPress outputs (not used by Storybook)
 /.c2b
+
+# Library build
+/dist/

@@ -93,9 +93,9 @@
   --wpc--spacing-3x-large: clamp(3rem, 8vw, 7rem);
 
   /* Font Families */
-  --wpc--font-family-sans: 'Geist Variable', 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --wpc--font-family-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Geist Variable', 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --wpc--font-family-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --wpc--font-family-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --wpc--font-family-display: 'Bricolage Grotesque', 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --wpc--font-family-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 
   /* Font Sizes */
   --wpc--font-size-x-small: clamp(0.6875rem, 0.6875rem + ((1vw - 0.2rem) * 0.104), 0.75rem);

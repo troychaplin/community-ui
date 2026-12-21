@@ -1,5 +1,4 @@
 import type { Preview } from '@storybook/react-vite';
-import '../src/styles/fonts';
 import '../src/styles/main.scss';
 
 // Shows `<Component … />` in the docs source panel instead of the whole `{ render: () => … }`

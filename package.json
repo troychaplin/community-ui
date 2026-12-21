@@ -1,33 +1,116 @@
 {
-  "name": "community-ui",
-  "version": "0.1.0",
+  "name": "@troychaplin/community-ui",
+  "version": "0.0.0",
+  "description": "A token-driven React component library for community sites, documented in Storybook.",
+  "author": "Troy Chaplin",
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "nextjs",
+    "component-library",
+    "design-system",
+    "design-tokens",
+    "storybook",
+    "community",
+    "wordpress"
+  ],
   "packageManager": "pnpm@12.21.0",
-  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/troychaplin/community-ui.git"
+  },
+  "homepage": "https://troychaplin.github.io/community-ui/",
+  "bugs": {
+    "url": "https://github.com/troychaplin/community-ui/issues"
+  },
   "type": "module",
+  "private": false,
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "sideEffects": [
+    "**/*.css",
+    "**/*.scss"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./styles.css": "./dist/style.css",
+    "./tokens.css": "./dist/styles/wpc-tokens.css",
+    "./base-styles.css": "./dist/styles/wpc-base-styles.css",
+    "./layout.css": "./dist/styles/wpc-layout.css",
+    "./typography.css": "./dist/styles/wpc-typography.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./*": {
+      "import": {
+        "types": "./dist/components/*/index.d.ts",
+        "default": "./dist/components/*/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/*/index.d.cts",
+        "default": "./dist/components/*/index.cjs"
+      }
+    },
+    "./*.css": "./dist/components/*/styles.css",
+    "./*.scss": "./dist/components/*/styles.scss"
+  },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "dev": "pnpm storybook",
     "storybook": "c2b generate && storybook dev -p 6006",
     "build-storybook": "c2b generate && storybook build",
+    "build": "node scripts/build-prepare.mjs && vite build && vite build -c vite.config.components.ts && node scripts/build-components-scss.mjs && node scripts/build-components-dts.mjs && node scripts/build-inject-fonts.mjs",
+    "test": "pnpm test:package && pnpm size",
+    "test:package": "node scripts/test-package.mjs",
+    "size": "size-limit",
     "typecheck": "tsc",
     "lint": "eslint",
-    "tokens": "c2b generate"
+    "tokens": "c2b generate",
+    "release": "node release.mjs"
+  },
+  "size-limit": [
+    {
+      "name": "Root import (JS)",
+      "path": [
+        "dist/index.mjs",
+        "dist/_shared/*.mjs",
+        "dist/components/LinkProvider/index.mjs",
+        "dist/components/_shared/LinkProvider-*.mjs"
+      ],
+      "limit": "14 kB"
+    },
+    {
+      "name": "styles.css",
+      "path": "dist/style.css",
+      "limit": "11 kB"
+    }
+  ],
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
   },
   "dependencies": {
-    "@fontsource-variable/bricolage-grotesque": "5.3.2",
-    "@fontsource-variable/geist": "5.3.1",
-    "@fontsource-variable/geist-mono": "5.3.1",
-    "lucide-react": "^1.94.0",
-    "modern-normalize": "^3.0.1",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "lucide-react": "^1.94.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@size-limit/file": "^14.3.0",
     "@storybook/addon-a11y": "11.0.7",
     "@storybook/addon-docs": "11.0.7",
     "@storybook/addon-mcp": "11.0.7",
     "@storybook/react-vite": "11.0.7",
-    "@troychaplin/component2block": "^0.9.0",
+    "@troychaplin/component2block": "0.10.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
@@ -38,8 +121,14 @@
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-storybook": "11.0.7",
     "globals": "^17.15.0",
+    "modern-normalize": "^3.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "remark-gfm": "^4.0.1",
+    "rollup": "^4.71.1",
+    "rollup-plugin-dts": "^6.5.1",
     "sass": "^2.2.0",
+    "size-limit": "^14.3.0",
     "storybook": "11.0.7",
     "typescript": "^6.0.3",
     "typescript-eslint": "8.76.0",
