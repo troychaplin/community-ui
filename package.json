@@ -1,6 +1,6 @@
 {
   "name": "@troychaplin/community-ui",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "A token-driven React component library for community sites, documented in Storybook.",
   "author": "Troy Chaplin",
   "license": "MIT",
