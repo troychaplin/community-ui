@@ -42,7 +42,7 @@ import { NextMeetupCard } from '@/components/NextMeetupCard';
 | `goingLabel` | `string` | — | e.g. "38 going · 12 online" |
 | `attendeesLabel` | `string` | `'Attending'` | — |
 | `rsvp` | `{ label: string; href: string }` | — | — |
-| `calendar` | `{ label: string; href: string }` | — | A calendar file or link; shown as an icon button |
+| `calendar` | `{ label: string; href: string }` | — | A calendar file or link; shown as a bare icon beside the RSVP button |
 | `elevated` | `boolean` | `false` | A deeper shadow, for a card over the dark hero |
 | `locale` | `string` | `'en-CA'` | — |
 | `headingLevel` | `keyof typeof headingLevelClasses` | `2` | — |
@@ -51,21 +51,21 @@ import { NextMeetupCard } from '@/components/NextMeetupCard';
 
 | Class | When applied |
 |---|---|
-| `wpc-next-meetup-card` | Always |
-| `wpc-next-meetup-card--elevated` | Modifier |
-| `wpc-next-meetup-card__head` | Element |
-| `wpc-next-meetup-card__eyebrow` | Element |
-| `wpc-next-meetup-card__countdown` | Element |
-| `wpc-next-meetup-card__summary` | Element |
-| `wpc-next-meetup-card__title` | Element |
-| `wpc-next-meetup-card__link` | Element |
-| `wpc-next-meetup-card__details` | Element |
-| `wpc-next-meetup-card__detail` | Element |
-| `wpc-next-meetup-card__detail-icon` | Element |
-| `wpc-next-meetup-card__people` | Element |
-| `wpc-next-meetup-card__going` | Element |
-| `wpc-next-meetup-card__actions` | Element |
-| `wpc-next-meetup-card__calendar` | Element |
+| `wpc-next-meetup` | Always |
+| `wpc-next-meetup--elevated` | Modifier |
+| `wpc-next-meetup__head` | Element |
+| `wpc-next-meetup__eyebrow` | Element |
+| `wpc-next-meetup__countdown` | Element |
+| `wpc-next-meetup__summary` | Element |
+| `wpc-next-meetup__title` | Element |
+| `wpc-next-meetup__link` | Element |
+| `wpc-next-meetup__details` | Element |
+| `wpc-next-meetup__detail` | Element |
+| `wpc-next-meetup__detail-icon` | Element |
+| `wpc-next-meetup__people` | Element |
+| `wpc-next-meetup__going` | Element |
+| `wpc-next-meetup__actions` | Element |
+| `wpc-next-meetup__calendar` | Element |
 
 ## Design tokens
 
@@ -77,18 +77,22 @@ import { NextMeetupCard } from '@/components/NextMeetupCard';
 | `--wpc--color-surface` | background-color |
 | `--wpc--color-text` | color |
 | `--wpc--color-text-muted` | color |
+| `--wpc--color-text-strong` | color |
 | `--wpc--font-size-2x-large` | font-size |
 | `--wpc--font-size-small` | font-size |
 | `--wpc--line-height-snug` | line-height |
+| `--wpc--radius-full` | border-radius |
 | `--wpc--radius-xl` | border-radius |
 | `--wpc--shadow-overlay` | box-shadow |
 | `--wpc--spacing-2x-small` | padding |
 | `--wpc--spacing-large` | gap, padding |
-| `--wpc--spacing-medium` | gap, padding-block, padding-inline |
+| `--wpc--spacing-medium` | gap, padding-block |
 | `--wpc--spacing-small` | gap |
+| `--wpc--transition-fast` | transition |
 
 - Applies the `default-roles` mixin to restore light roles inside a dark section.
 - Uses the `mono-label` mixin (`--wpc--font-family-mono`, `--wpc--font-size-x-small`, `--wpc--letter-spacing-wide`).
+- Control sizes use `step()`, multiples of `--wpc--spacing-medium` (e.g. `step(3)` = 48px).
 - Focus uses the `focus-ring` mixin (`--wpc--color-focus`).
 
 Raw values: 1px for hairlines, stroke and border widths, which have no token.
@@ -100,7 +104,7 @@ Fills its container.
 ## Accessibility
 
 - An `<article>` with a real heading (h2 by default, as it follows the page h1)
-- The calendar button is icon-only with a visually hidden label
+- The calendar link is icon-only with a visually hidden label, and keeps a 48px hit area
 - Always light: it restores the light roles inside dark sections
 
 ## Open questions

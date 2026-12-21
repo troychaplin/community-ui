@@ -219,7 +219,7 @@ export const groups: GroupCardProps[] = [
         name: 'WordPress Ottawa',
         region: 'ontario',
         regionLabel: 'Ontario',
-        description: 'Workshops, presentation nights and coffee hours since 2011, in the capital and online.',
+        description: 'Workshops, presentation nights and online meetups since 2011, in the capital and on Zoom.',
         stats: groupStats('320+', 'Monthly', 'Hybrid'),
         organizers: [{ name: 'Elena Rostova' }, { name: 'Marcus Chen' }],
         organizerTotal: 4,

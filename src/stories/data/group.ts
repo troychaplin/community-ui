@@ -24,7 +24,7 @@ export const groupHero: Pick<GroupHeroProps, 'code' | 'title' | 'region' | 'badg
         { label: 'Active group', tone: 'positive' },
     ],
     description:
-        'Connecting Ottawa developers, designers, site owners and beginners since 2011. Monthly workshops, presentation evenings and informal coffee hours to learn, troubleshoot and build better web experiences together.',
+        'Connecting Ottawa developers, designers, site owners and beginners since 2011. Monthly workshops, presentation evenings and online meetups to learn, troubleshoot and build better web experiences together.',
     stats: [
         { value: '320+', label: 'Local members' },
         { value: 'Monthly', label: 'Meeting cadence' },
@@ -36,7 +36,7 @@ export const groupHero: Pick<GroupHeroProps, 'code' | 'title' | 'region' | 'badg
 
 export const groupActions = {
     join: { label: 'Join on Meetup.com', href: 'https://www.meetup.com/wordpress-ottawa/' },
-    slack: { label: '#yow-ottawa on Slack', href: '/slack/yow-ottawa' },
+    slack: { label: '#wpcanada on Slack', href: '/slack/wpcanada' },
 };
 
 export const nextMeetup: NextMeetupCardProps = {
@@ -61,7 +61,7 @@ export const nextMeetup: NextMeetupCardProps = {
 };
 
 export const expectationsIntro =
-    "Every month alternates between a hands-on workshop and a presentation night, with a casual coffee hour in between. Newcomers are paired with a volunteer on their first visit, and every session ends with open Q&A, so bring the problem you've been stuck on.";
+    "Every month alternates between a hands-on workshop and a presentation night, with online meetups in between for anyone who can't make it in person. Newcomers are paired with a volunteer on their first visit, and every session ends with open Q&A, so bring the problem you've been stuck on.";
 
 export const expectations: FeatureCardProps[] = [
     {
@@ -75,9 +75,9 @@ export const expectations: FeatureCardProps[] = [
         description: 'Two talks from locals, plus five-minute lightning slots for anyone.',
     },
     {
-        icon: 'coffee',
-        title: 'Coffee hours',
-        description: 'Saturday mornings at the library café. No agenda, just good company.',
+        icon: 'video',
+        title: 'Online meetups',
+        description: 'Join from anywhere on Zoom, with chat Q&A and a recording afterwards.',
     },
 ];
 
@@ -143,9 +143,9 @@ export const resources: FeatureCardProps[] = [
     },
     {
         icon: 'hash',
-        title: '#yow-ottawa channel',
-        description: 'Real-time local chat, job postings, help and coffee meetups.',
-        link: { label: 'Join channel', href: '/slack/yow-ottawa' },
+        title: '#wpcanada channel',
+        description: 'Chat with WordPress folks across Canada: help, job postings and event news.',
+        link: { label: 'Join channel', href: '/slack/wpcanada' },
         tone: 'outline',
     },
     {

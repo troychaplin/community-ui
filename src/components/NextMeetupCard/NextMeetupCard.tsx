@@ -33,7 +33,7 @@ export interface NextMeetupCardProps extends Omit<ComponentProps<'article'>, 'ti
     goingLabel?: string;
     attendeesLabel?: string;
     rsvp?: { label: string; href: string };
-    /** A calendar file or link; shown as an icon button */
+    /** A calendar file or link; shown as a bare icon beside the RSVP button */
     calendar?: { label: string; href: string };
     /** A deeper shadow, for a card over the dark hero */
     elevated?: boolean;
@@ -106,14 +106,10 @@ export const NextMeetupCard = ({
                         </Button>
                     )}
                     {calendar && (
-                        <Button
-                            href={calendar.href}
-                            variant="outline"
-                            className="wpc-next-meetup__calendar"
-                            iconStart={<Icon name="calendar-plus" size={18} />}
-                        >
+                        <Link href={calendar.href} className="wpc-next-meetup__calendar">
+                            <Icon name="calendar-plus" size={22} />
                             <span className="sr-only">{calendar.label}</span>
-                        </Button>
+                        </Link>
                     )}
                 </div>
             )}

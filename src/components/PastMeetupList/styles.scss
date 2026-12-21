@@ -62,12 +62,27 @@
         white-space: nowrap;
     }
 
+    // A quiet text link, like the page's other links, so the meetup titles lead
     &__resource {
+        display: inline-flex;
         grid-area: resource;
+        align-items: center;
         justify-self: end;
+        gap: var(--wpc--spacing-x-small);
+        color: var(--wpc--color-link);
+        font-size: var(--wpc--font-size-small);
+        font-weight: var(--wpc--font-weight-semibold);
+        text-decoration: none;
+        white-space: nowrap;
 
-        @include above-mobile {
-            justify-self: stretch;
+        &:hover {
+            color: var(--wpc--color-link);
+            text-decoration: underline;
+            text-underline-offset: 0.15em;
+        }
+
+        &:focus-visible {
+            @include focus-ring;
         }
     }
 }

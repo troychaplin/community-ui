@@ -31,20 +31,20 @@ import { PastMeetupList } from '@/components/PastMeetupList';
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `items` * | `PastMeetup[]` | — | — |
-| `locale` | `string` | — | — |
+| `items` * | `PastMeetup[]` | — | The meetups, newest first: date, title, optional link, attendance, and a recording or slides link |
+| `locale` | `string` | `'en-CA'` | BCP 47 locale for the dates |
 
 ## CSS classes
 
 | Class | When applied |
 |---|---|
-| `wpc-past-meetup-list` | Always |
-| `wpc-past-meetup-list__item` | Element |
-| `wpc-past-meetup-list__date` | Element |
-| `wpc-past-meetup-list__title` | Element |
-| `wpc-past-meetup-list__link` | Element |
-| `wpc-past-meetup-list__attendance` | Element |
-| `wpc-past-meetup-list__resource` | Element |
+| `wpc-past-meetups` | Always |
+| `wpc-past-meetups__item` | Element |
+| `wpc-past-meetups__date` | Element |
+| `wpc-past-meetups__title` | Element |
+| `wpc-past-meetups__link` | Element |
+| `wpc-past-meetups__attendance` | Element |
+| `wpc-past-meetups__resource` | Element |
 
 ## Design tokens
 
@@ -52,6 +52,7 @@ import { PastMeetupList } from '@/components/PastMeetupList';
 |---|---|
 | `--wpc--color-border` | border-block-end, border-block-start |
 | `--wpc--color-heading` | color |
+| `--wpc--color-link` | color |
 | `--wpc--color-text-muted` | color |
 | `--wpc--font-size-small` | font-size |
 | `--wpc--font-size-x-large` | font-size |
@@ -60,6 +61,8 @@ import { PastMeetupList } from '@/components/PastMeetupList';
 | `--wpc--spacing-large` | gap, padding-block |
 | `--wpc--spacing-medium` | gap |
 | `--wpc--spacing-x-small` | gap |
+
+The recording or slides link is plain text in the link colour, with its icon, so the meetup titles lead.
 
 - Uses the `mono-label` mixin (`--wpc--font-family-mono`, `--wpc--font-size-x-small`, `--wpc--letter-spacing-wide`).
 - Control sizes use `step()`, multiples of `--wpc--spacing-medium` (e.g. `step(3)` = 48px).

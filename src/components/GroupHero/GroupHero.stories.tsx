@@ -20,8 +20,8 @@ const meta = {
                 <Button href="https://www.meetup.com" iconEnd={<Icon name="arrow-up-right" size={16} />}>
                     Join on Meetup.com
                 </Button>
-                <Button href="/slack" variant="outline">
-                    #yow-ottawa on Slack
+                <Button href="/slack/wpcanada" variant="outline">
+                    #wpcanada on Slack
                 </Button>
             </>
         ),

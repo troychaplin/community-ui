@@ -94,7 +94,7 @@ Grouped as in Storybook, where each component is titled `Components/<Group>/<Nam
 | [Stat](./stat.md) | A figure with its label: members, events a month, the year a group started | — | complete |
 | [FaqList](./faq-list.md) | Questions that open to show their answers, built on <details> so it works without JavaScript | Icon | complete |
 | [Avatar](./avatar.md) | A person's initials in a coloured circle. Decorative: always show the name beside it. | — | complete |
-| [PastMeetupList](./past-meetup-list.md) | Earlier meetups as dated rows, newest first, each with its attendance and recording or slides | Button, Icon, Link | complete |
+| [PastMeetupList](./past-meetup-list.md) | Earlier meetups as dated rows, newest first, each with its attendance and recording or slides | Icon, Link | complete |
 
 ### Forms
 

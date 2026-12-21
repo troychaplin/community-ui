@@ -113,7 +113,7 @@ const GroupPage = () => {
 
             <Section tone="tint" aria-labelledby="resources-title">
                 <div className="group-page__stack">
-                    <SectionHeading titleId="resources-title" eyebrow="Group links" title="Local resources" />
+                    <SectionHeading titleId="resources-title" eyebrow="Station info" title="Links and resources" />
                     <Grid columns={4} as="ul">
                         {resources.map((item) => (
                             <li key={item.title}>

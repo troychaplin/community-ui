@@ -102,8 +102,23 @@
         gap: var(--wpc--spacing-small);
     }
 
+    // A bare icon, no button chrome: as tall as the RSVP button and as wide, so it stays easy to hit
     &__calendar {
+        display: inline-flex;
         flex-shrink: 0;
-        padding-inline: var(--wpc--spacing-medium);
+        align-items: center;
+        justify-content: center;
+        min-width: step(3);
+        border-radius: var(--wpc--radius-full);
+        color: var(--wpc--color-text-strong);
+        transition: color var(--wpc--transition-fast);
+
+        &:hover {
+            color: var(--wpc--color-link);
+        }
+
+        &:focus-visible {
+            @include focus-ring;
+        }
     }
 }

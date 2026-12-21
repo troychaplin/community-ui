@@ -1,5 +1,4 @@
 import type { ComponentProps } from 'react';
-import { Button } from '../Button';
 import { Icon } from '../Icon';
 import { Link } from '../LinkProvider';
 import { cx } from '../../utils/classNames';
@@ -12,7 +11,7 @@ export interface PastMeetup {
     href?: string;
     /** e.g. "52 attended" */
     attendance?: string;
-    /** A recording or slide deck from the night */
+    /** A recording or slide deck from the night, shown as a text link with its icon, e.g. "Recording" */
     resource?: { type: 'recording' | 'slides'; label: string; href: string };
 }
 
@@ -46,15 +45,10 @@ export const PastMeetupList = ({ items, locale = 'en-CA', className, ...rest }: 
                     </span>
                     {item.attendance && <span className="wpc-past-meetups__attendance">{item.attendance}</span>}
                     {item.resource && (
-                        <Button
-                            href={item.resource.href}
-                            variant="outline"
-                            size="small"
-                            className="wpc-past-meetups__resource"
-                            iconStart={<Icon name={resourceIcons[item.resource.type]} size={14} />}
-                        >
+                        <Link href={item.resource.href} className="wpc-past-meetups__resource">
+                            <Icon name={resourceIcons[item.resource.type]} size={16} />
                             {item.resource.label}
-                        </Button>
+                        </Link>
                     )}
                 </li>
             ))}
