@@ -1,0 +1,42 @@
+@use '../../styles/mixins' as *;
+
+// The card itself is styled with ContactCard's shared rules
+.wpc-organizer-list {
+    &__people {
+        @include reset-list;
+
+        display: flex;
+        flex-direction: column;
+        gap: var(--wpc--spacing-medium);
+    }
+
+    &__person {
+        display: flex;
+        align-items: center;
+        gap: var(--wpc--spacing-medium);
+    }
+
+    &__who {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: var(--wpc--spacing-2x-small);
+        min-width: 0;
+    }
+
+    &__name {
+        color: var(--wpc--color-heading);
+        font-size: var(--wpc--font-size-medium);
+        font-weight: var(--wpc--font-weight-semibold);
+    }
+
+    &__role,
+    &__handle {
+        color: var(--wpc--color-text-muted);
+        font-size: var(--wpc--font-size-small);
+    }
+
+    &__handle {
+        white-space: nowrap;
+    }
+}

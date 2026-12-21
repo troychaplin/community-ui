@@ -1,0 +1,57 @@
+/* Page-level layout for the group page story. An app owns this layout; the components
+   themselves carry no outer spacing. */
+
+.group-page__stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wpc--spacing-x-large);
+}
+
+.group-page__body {
+    display: grid;
+    gap: var(--wpc--spacing-2x-large);
+}
+
+.group-page__main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wpc--spacing-2x-large);
+    min-width: 0;
+}
+
+.group-page__aside {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wpc--spacing-large);
+}
+
+/* On phones the next meetup gets its own band, pulled up over the hero's edge */
+.group-page__next {
+    margin-block-start: calc(var(--wpc--spacing-large) * -1);
+    position: relative;
+}
+
+.group-page__desktop-only {
+    display: none;
+}
+
+@media (width > 600px) {
+    .group-page__desktop-only {
+        display: revert;
+    }
+
+    .group-page__stack.group-page__desktop-only {
+        display: flex;
+    }
+}
+
+@media (width > 960px) {
+    .group-page__next {
+        display: none;
+    }
+
+    .group-page__body {
+        grid-template-columns: minmax(0, 1fr) 24rem;
+        align-items: start;
+    }
+}

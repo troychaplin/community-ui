@@ -1,0 +1,75 @@
+@use '../../styles/mixins' as *;
+
+// Shared by OrganizerList, which loads these styles
+.wpc-contact-card,
+.wpc-organizer-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wpc--spacing-medium);
+    box-sizing: border-box;
+    padding: calc(var(--wpc--spacing-large) + var(--wpc--spacing-2x-small));
+    border: 1px solid var(--wpc--color-border);
+    border-radius: var(--wpc--radius-lg);
+    background-color: var(--wpc--color-surface);
+
+    &__eyebrow {
+        @include mono-label;
+
+        margin: 0;
+        color: var(--wpc--color-text-muted);
+        letter-spacing: var(--wpc--letter-spacing-wider);
+    }
+}
+
+.wpc-contact-card {
+    &__person {
+        display: flex;
+        align-items: center;
+        gap: var(--wpc--spacing-medium);
+    }
+
+    &__who {
+        display: flex;
+        flex-direction: column;
+        gap: var(--wpc--spacing-2x-small);
+        min-width: 0;
+
+        p {
+            margin: 0;
+        }
+    }
+
+    &__name {
+        color: var(--wpc--color-heading);
+        font-size: var(--wpc--font-size-large);
+        font-weight: var(--wpc--font-weight-semibold);
+    }
+
+    &__role {
+        color: var(--wpc--color-link);
+        font-size: var(--wpc--font-size-small);
+        font-weight: var(--wpc--font-weight-medium);
+    }
+
+    &__handle {
+        color: var(--wpc--color-text-muted);
+        font-size: var(--wpc--font-size-small);
+    }
+
+    &__bio {
+        margin: 0;
+        color: var(--wpc--color-text);
+        font-size: var(--wpc--font-size-small);
+        line-height: var(--wpc--line-height-normal);
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--wpc--spacing-x-small);
+
+        > * {
+            flex: 1 1 8rem;
+        }
+    }
+}

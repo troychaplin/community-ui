@@ -1,0 +1,73 @@
+@use '../../styles/wpc-variables' as *;
+@use '../../styles/mixins' as *;
+
+.wpc-past-meetups {
+    @include reset-list;
+
+    border-block-start: 1px solid var(--wpc--color-border);
+
+    &__item {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            'date date'
+            'title title'
+            'attendance resource';
+        align-items: center;
+        gap: var(--wpc--spacing-x-small) var(--wpc--spacing-medium);
+        padding-block: var(--wpc--spacing-large);
+        border-block-end: 1px solid var(--wpc--color-border);
+
+        @include above-mobile {
+            grid-template-columns: step(4.5) minmax(0, 1fr) step(6) step(6.5);
+            grid-template-areas: 'date title attendance resource';
+            gap: var(--wpc--spacing-large);
+        }
+    }
+
+    &__date {
+        @include mono-label;
+
+        grid-area: date;
+        color: var(--wpc--color-text-muted);
+    }
+
+    &__title {
+        grid-area: title;
+        color: var(--wpc--color-heading);
+        font-size: var(--wpc--font-size-x-large);
+        font-weight: var(--wpc--font-weight-semibold);
+        line-height: var(--wpc--line-height-snug);
+    }
+
+    &__link {
+        color: inherit;
+        text-decoration: none;
+
+        &:hover {
+            color: inherit;
+            text-decoration: underline;
+            text-underline-offset: 0.15em;
+        }
+
+        &:focus-visible {
+            @include focus-ring;
+        }
+    }
+
+    &__attendance {
+        grid-area: attendance;
+        color: var(--wpc--color-text-muted);
+        font-size: var(--wpc--font-size-small);
+        white-space: nowrap;
+    }
+
+    &__resource {
+        grid-area: resource;
+        justify-self: end;
+
+        @include above-mobile {
+            justify-self: stretch;
+        }
+    }
+}

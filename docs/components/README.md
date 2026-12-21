@@ -78,6 +78,10 @@ Grouped as in Storybook, where each component is titled `Components/<Group>/<Nam
 | [SlackCard](./slack-card.md) | An invitation to the community Slack with a preview of a channel | Button | complete |
 | [CalloutCard](./callout-card.md) | A short prompt with one button, e.g. pointing people with no group nearby to where they can start one | Button, Icon | complete |
 | [PostCard](./post-card.md) | A community update or news post. The whole card links to the post. | Chip, Icon, Link | complete |
+| [NextMeetupCard](./next-meetup-card.md) | The group's next meetup in full: date, title, where and when, who's going, and RSVP. Always a light card, even inside a dark section. | DateBadge, AvatarStack, Button, Icon, Link | complete |
+| [FeatureCard](./feature-card.md) | An icon, title and short text: what happens at a group, or a link to one of its resources. A linked outline card turns into a compact row on phones. | ArrowLink, Icon | complete |
+| [ContactCard](./contact-card.md) | The group's main organizer, with a short bio and ways to reach them | Avatar, Button | complete |
+| [OrganizerList](./organizer-list.md) | The rest of a group's organizing team, one row each, with a link to volunteer | Avatar, ArrowLink | complete |
 
 ### Content
 
@@ -89,6 +93,8 @@ Grouped as in Storybook, where each component is titled `Components/<Group>/<Nam
 | [DateBadge](./date-badge.md) | A calendar-leaf date: short month over the day | — | complete |
 | [Stat](./stat.md) | A figure with its label: members, events a month, the year a group started | — | complete |
 | [FaqList](./faq-list.md) | Questions that open to show their answers, built on <details> so it works without JavaScript | Icon | complete |
+| [Avatar](./avatar.md) | A person's initials in a coloured circle. Decorative: always show the name beside it. | — | complete |
+| [PastMeetupList](./past-meetup-list.md) | Earlier meetups as dated rows, newest first, each with its attendance and recording or slides | Button, Icon, Link | complete |
 
 ### Forms
 
@@ -117,6 +123,7 @@ Grouped as in Storybook, where each component is titled `Components/<Group>/<Nam
 | [SiteHeader](./site-header.md) | The top bar: logo, main navigation and a button, with a menu button on narrow screens. It has no background of its own, so it takes the section it sits in. | Logo, Button, Icon, Link | complete |
 | [MobileMenu](./mobile-menu.md) | The full-screen navigation the SiteHeader's menu button opens on narrow screens. Controlled: the app owns `open`. | Logo, Button, Icon, Link | complete |
 | [SiteFooter](./site-footer.md) | The dark site footer: a strip of region colours, the brand and link columns | Logo, Button, Link | complete |
+| [Breadcrumbs](./breadcrumbs.md) | The trail from the groups directory down to the current page | Icon, Link | complete |
 
 ### Sections
 
@@ -126,6 +133,8 @@ Grouped as in Storybook, where each component is titled `Components/<Group>/<Nam
 | [Hero](./hero.md) | The dark home page hero: header, headline, stats, search and the network map | Stat | complete |
 | [RouteSteps](./route-steps.md) | Numbered steps drawn as stations on a line: across on wide screens, down on phones | ArrowLink | complete |
 | [AddGroupForm](./add-group-form.md) | The dark "add your group" form for organizers whose meetup isn't listed. Controlled: the app owns the values and submits them. | TextField, SelectField, Button, Icon | complete |
+| [GroupHero](./group-hero.md) | The dark opening of a group page: code, name, badges, actions, next meetup and key figures | Stat | complete |
+| [NearbyGroups](./nearby-groups.md) | Neighbouring groups as stops on a line, with the current group marked "You are here". Each stretch of line takes the colour of its region. | Link | complete |
 
 ### Utilities
 
