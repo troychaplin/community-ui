@@ -65,7 +65,12 @@ export const RegionFilter = ({
                     <label htmlFor={selectId} className="wpc-region-filter__label">
                         {label}
                     </label>
-                    <div className="wpc-region-filter__control">
+                    <div
+                        className={cx(
+                            'wpc-region-filter__control',
+                            !selected?.region && 'wpc-region-filter__control--stripe',
+                        )}
+                    >
                         <span className="wpc-region-filter__marker" aria-hidden="true">
                             {selected?.region && <RegionDot region={selected.region} />}
                             {!selected?.region &&

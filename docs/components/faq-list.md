@@ -31,7 +31,7 @@ import { FaqList } from '@/components/FaqList';
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `items` * | `FaqItem[]` | — | — |
+| `items` * | `FaqItem[]` | — | The questions and answers, each a collapsible `details` element |
 | `defaultOpen` | `number[]` | — | The indexes of the items open at first |
 
 ## CSS classes

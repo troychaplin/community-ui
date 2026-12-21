@@ -98,6 +98,11 @@
         }
     }
 
+    // The stripe of region bars shown for "All" is wider than a single dot
+    &__control--stripe &__select {
+        padding-inline-start: step(4);
+    }
+
     &__chevron {
         position: absolute;
         right: var(--wpc--spacing-medium);

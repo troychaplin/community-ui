@@ -17,7 +17,7 @@ export interface GroupCardProps extends Omit<ComponentProps<'article'>, 'title'>
     /** The province or region as it should read, e.g. "Ontario" */
     regionLabel: string;
     description?: string;
-    /** The pill in the corner, e.g. "Next · Jan 14" or "FR · EN" */
+    /** The pill in the corner, e.g. "New" */
     badge?: string;
     /** Shown in a row on the full card; the first is the compact card's meta */
     stats?: { value: string; label: string }[];

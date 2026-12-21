@@ -36,9 +36,9 @@ import { PostCard } from '@/components/PostCard';
 | `date` * | `string` | — | ISO date, e.g. "2026-12-12" |
 | `title` * | `string` | — | — |
 | `excerpt` | `string` | — | — |
-| `linkLabel` | `string` | `'Read more'` | — |
-| `locale` | `string` | `'en-CA'` | — |
-| `headingLevel` | `keyof typeof headingLevelClasses` | `3` | — |
+| `linkLabel` | `string` | `'Read more'` | The "Read more" text under the excerpt. Visual only: the title is the link |
+| `locale` | `string` | `'en-CA'` | BCP 47 locale for the date, e.g. "fr-CA" |
+| `headingLevel` | `keyof typeof headingLevelClasses` | `3` | Heading level of the title, to fit the page outline |
 
 ## CSS classes
 

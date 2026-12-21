@@ -1,6 +1,6 @@
 # SiteFooter
 
-The dark site footer: a strip of region colours, the brand, link columns and the language list
+The dark site footer: a strip of region colours, the brand and link columns
 
 **Status:** complete
 
@@ -31,12 +31,9 @@ import { SiteFooter } from '@/components/SiteFooter';
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `logo` | `ReactNode` | `<Logo size="medium" />` | — |
-| `description` | `string` | — | — |
-| `cta` | `{ label: string; href: string }` | — | — |
-| `columns` * | `FooterColumn[]` | — | — |
-| `languages` * | `Language[]` | — | — |
-| `currentLanguage` * | `string` | — | — |
-| `languageLabel` | `string` | `'Language'` | — |
+| `description` | `string` | — | A short line under the logo |
+| `cta` | `{ label: string; href: string }` | — | A button under the description |
+| `columns` * | `FooterColumn[]` | — | Link columns, each its own `nav` named by its title |
 | `legal` * | `string` | — | The copyright line |
 | `note` | `string` | — | A second line at the end of the bottom bar |
 

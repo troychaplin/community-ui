@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import { AddGroupForm } from '../../components/AddGroupForm';
+import type { AddGroupValues } from '../../components/AddGroupForm';
 import { ArrowLink } from '../../components/ArrowLink';
 import { Button } from '../../components/Button';
+import { CalloutCard } from '../../components/CalloutCard';
 import { EventCard } from '../../components/EventCard';
 import { FaqList } from '../../components/FaqList';
 import { Grid } from '../../components/Grid';
@@ -16,13 +19,11 @@ import { RouteSteps } from '../../components/RouteSteps';
 import { SearchBar } from '../../components/SearchBar';
 import { Section } from '../../components/Section';
 import { SectionHeading } from '../../components/SectionHeading';
-import { SegmentedControl } from '../../components/SegmentedControl';
 import { SiteFooter } from '../../components/SiteFooter';
 import { SiteHeader } from '../../components/SiteHeader';
 import { SlackCard } from '../../components/SlackCard';
-import { StartGroupForm } from '../../components/StartGroupForm';
-import type { StartGroupValues } from '../../components/StartGroupForm';
 import {
+    addGroupForm,
     canadaNetwork,
     events,
     faqs,
@@ -36,7 +37,7 @@ import {
     siteFooter,
     siteHeader,
     slackCard,
-    startGroupForm,
+    startGroupCallout,
 } from '../data/home';
 import './pages.css';
 
@@ -57,12 +58,13 @@ const HomePage = () => {
     const [menuOpen, setMenuOpen] = useState(false);
     const [query, setQuery] = useState('');
     const [region, setRegion] = useState('all');
-    const [view, setView] = useState('grid');
-    const [proposal, setProposal] = useState<StartGroupValues>({
-        name: '',
-        email: '',
+    const [submission, setSubmission] = useState<AddGroupValues>({
+        groupName: '',
+        groupUrl: '',
         city: '',
         province: 'on',
+        name: '',
+        email: '',
         message: '',
     });
 
@@ -110,18 +112,6 @@ const HomePage = () => {
                         eyebrow="17 groups"
                         title="Local meetup groups"
                         description="Every group is run by local volunteers. Drop in once, or become a regular — there's always a seat."
-                        action={
-                            <SegmentedControl
-                                className="home-page__desktop-only"
-                                label="View"
-                                value={view}
-                                onChange={setView}
-                                options={[
-                                    { value: 'grid', label: 'Grid', icon: 'layout-grid' },
-                                    { value: 'map', label: 'Map', icon: 'map' },
-                                ]}
-                            />
-                        }
                     />
                     <RegionFilter options={regionOptions} value={region} onChange={setRegion} />
                     <Grid columns={3} as="ul" className="home-page__desktop-only">
@@ -160,12 +150,15 @@ const HomePage = () => {
 
             <Section spacing="none" className="home-page__involved">
                 <div className="home-page__split">
-                    <SlackCard {...slackCard} />
-                    <StartGroupForm
-                        {...startGroupForm}
+                    <div className="home-page__column">
+                        <SlackCard {...slackCard} />
+                        <CalloutCard {...startGroupCallout} />
+                    </div>
+                    <AddGroupForm
+                        {...addGroupForm}
                         provinces={provinces}
-                        values={proposal}
-                        onChange={(field, value) => setProposal((current) => ({ ...current, [field]: value }))}
+                        values={submission}
+                        onChange={(field, value) => setSubmission((current) => ({ ...current, [field]: value }))}
                         onSubmit={() => {}}
                     />
                 </div>

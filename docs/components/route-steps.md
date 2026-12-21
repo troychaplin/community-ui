@@ -31,8 +31,8 @@ import { RouteSteps } from '@/components/RouteSteps';
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `steps` * | `RouteStep[]` | — | — |
-| `headingLevel` | `keyof typeof headingLevelClasses` | — | — |
+| `steps` * | `RouteStep[]` | — | In order; each step's `region` colours its station and the line to the next |
+| `headingLevel` | `keyof typeof headingLevelClasses` | `3` | Heading level of each step's title |
 
 ## CSS classes
 

@@ -1,11 +1,68 @@
+import {
+    Accessibility,
+    ArrowRight,
+    ArrowUpRight,
+    CalendarDays,
+    CalendarPlus,
+    ChevronDown,
+    ChevronRight,
+    Clock,
+    Code,
+    Coffee,
+    FileText,
+    Globe,
+    Hash,
+    LayoutGrid,
+    LocateFixed,
+    Map as MapIcon,
+    MapPin,
+    Menu,
+    Minus,
+    Play,
+    Plus,
+    Presentation,
+    Search,
+    Video,
+    Wrench,
+    X,
+} from 'lucide-react';
 import type { SVGProps } from 'react';
 import { cx } from '../../utils/classNames';
-import { iconPaths } from './paths';
 import './styles.scss';
 
-export type IconName = keyof typeof iconPaths;
+// The Lucide icon behind each name. Adding an icon is one entry here: IconName follows the keys.
+export const icons = {
+    accessibility: Accessibility,
+    'arrow-right': ArrowRight,
+    'arrow-up-right': ArrowUpRight,
+    'calendar-days': CalendarDays,
+    'calendar-plus': CalendarPlus,
+    'chevron-down': ChevronDown,
+    'chevron-right': ChevronRight,
+    clock: Clock,
+    code: Code,
+    coffee: Coffee,
+    'file-text': FileText,
+    globe: Globe,
+    hash: Hash,
+    'layout-grid': LayoutGrid,
+    'locate-fixed': LocateFixed,
+    map: MapIcon,
+    'map-pin': MapPin,
+    menu: Menu,
+    minus: Minus,
+    play: Play,
+    plus: Plus,
+    presentation: Presentation,
+    search: Search,
+    video: Video,
+    wrench: Wrench,
+    x: X,
+};
 
-export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'name'> {
+export type IconName = keyof typeof icons;
+
+export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'name' | 'ref'> {
     /** Which icon to draw */
     name: IconName;
     /** Width and height in pixels */
@@ -14,25 +71,19 @@ export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'name'> {
     label?: string;
 }
 
-// An outline icon drawn in its text colour
-export const Icon = ({ name, size = 20, label, className, ...rest }: IconProps) => (
-    <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width={size}
-        height={size}
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={2}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        focusable="false"
-        role={label ? 'img' : undefined}
-        aria-label={label}
-        aria-hidden={label ? undefined : true}
-        className={cx('wpc-icon', className)}
-        {...rest}
-    >
-        {iconPaths[name]}
-    </svg>
-);
+// An outline icon drawn in its text colour (Lucide strokes in currentColor)
+export const Icon = ({ name, size = 20, label, className, ...rest }: IconProps) => {
+    const LucideIcon = icons[name];
+
+    return (
+        <LucideIcon
+            size={size}
+            focusable="false"
+            role={label ? 'img' : undefined}
+            aria-label={label}
+            aria-hidden={label ? undefined : true}
+            className={cx('wpc-icon', className)}
+            {...rest}
+        />
+    );
+};

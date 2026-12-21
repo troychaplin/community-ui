@@ -31,7 +31,7 @@ import { Logo } from '@/components/Logo';
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `name` | `string` | — | The site name beside the mark |
-| `href` | `string` | — | — |
+| `href` | `string` | `'/'` | Where the logo links |
 | `size` | `'medium' \| 'large'` | — | — |
 
 ## CSS classes

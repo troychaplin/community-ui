@@ -1,0 +1,39 @@
+@use '../../styles/mixins' as *;
+
+.wpc-callout-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--wpc--spacing-medium) var(--wpc--spacing-large);
+    box-sizing: border-box;
+    padding: var(--wpc--spacing-large);
+    border: 1px solid var(--wpc--color-border);
+    border-radius: var(--wpc--radius-xl);
+    background-color: var(--wpc--color-surface);
+
+    &__text {
+        display: flex;
+        flex: 1 1 16rem;
+        flex-direction: column;
+        gap: var(--wpc--spacing-2x-small);
+    }
+
+    &__title {
+        margin: 0;
+        color: var(--wpc--color-heading);
+        font-size: var(--wpc--font-size-large);
+        line-height: var(--wpc--line-height-snug);
+    }
+
+    &__description {
+        margin: 0;
+        color: var(--wpc--color-text);
+        font-size: var(--wpc--font-size-small);
+        line-height: var(--wpc--line-height-normal);
+    }
+
+    .wpc-button {
+        flex-shrink: 0;
+    }
+}

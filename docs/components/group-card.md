@@ -33,17 +33,17 @@ import { GroupCard } from '@/components/GroupCard';
 | `href` * | `string` | — | — |
 | `code` * | `string` | — | The group's station code, e.g. "YOW" |
 | `name` * | `string` | — | — |
-| `region` * | `Region` | — | — |
+| `region` * | `Region` | — | Colours the card's line, dot and panel glow |
 | `regionLabel` * | `string` | — | The province or region as it should read, e.g. "Ontario" |
 | `description` | `string` | — | — |
-| `badge` | `string` | — | The pill in the corner, e.g. "Next · Jan 14" or "FR · EN" |
+| `badge` | `string` | — | The pill in the corner, e.g. "New" |
 | `stats` | `{ value: string; label: string }[]` | — | Shown in a row on the full card; the first is the compact card's meta |
-| `organizers` | `Person[]` | — | — |
-| `organizerTotal` | `number` | — | — |
-| `organizersLabel` | `string` | `'Organizers'` | — |
-| `ctaLabel` | `string` | `'View group'` | — |
+| `organizers` | `Person[]` | — | People to show as avatars in the footer |
+| `organizerTotal` | `number` | — | All organizers, when `organizers` lists only some; sets the "+N" count |
+| `organizersLabel` | `string` | `'Organizers'` | Names the avatar list for screen readers |
+| `ctaLabel` | `string` | `'View group'` | The "View group" text in the footer. Visual only: the title is the link |
 | `variant` | `'full' \| 'compact'` | `'full'` | `full` for the grid, `compact` for phones and tight lists |
-| `headingLevel` | `keyof typeof headingLevelClasses` | `3` | — |
+| `headingLevel` | `keyof typeof headingLevelClasses` | `3` | Heading level of the title, to fit the page outline |
 
 ## CSS classes
 
@@ -103,11 +103,11 @@ import { GroupCard } from '@/components/GroupCard';
 | `--wpc--radius-full` | border-radius |
 | `--wpc--radius-lg` | border-radius |
 | `--wpc--shadow-raised` | box-shadow |
-| `--wpc--spacing-2x-small` | gap, margin, padding-block-start |
+| `--wpc--spacing-2x-small` | gap, padding-block-start |
 | `--wpc--spacing-large` | gap, left, padding |
 | `--wpc--spacing-medium` | padding |
-| `--wpc--spacing-small` | gap, padding-block, padding-inline |
-| `--wpc--spacing-x-small` | gap |
+| `--wpc--spacing-small` | gap, margin, padding-block, padding-inline |
+| `--wpc--spacing-x-small` | gap, margin |
 | `--wpc--transition-fast` | value |
 
 - Applies the `inverse-roles` mixin, which re-declares the colour roles for a dark surface.
@@ -119,7 +119,7 @@ Raw values: 1px, 2px, 4px, 6px for hairlines, stroke and border widths, which ha
 
 ## Responsive behaviour
 
-Fills its grid cell; choose `compact` for phones.
+Fills its grid cell, so every card in a row is as tall as the tallest. In a stretched full card the stats and footer drop to the bottom, lined up across the row. Choose `compact` for phones.
 
 ## Accessibility
 

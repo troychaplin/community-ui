@@ -90,15 +90,4 @@
         gap: var(--wpc--spacing-small);
         padding-block: var(--wpc--spacing-large) var(--wpc--spacing-x-large);
     }
-
-    // The compact switch stretched to the menu's width
-    &__languages {
-        .wpc-language-switch__list > li {
-            flex: 1;
-        }
-
-        .wpc-language-switch__link {
-            min-height: step(2.5);
-        }
-    }
 }

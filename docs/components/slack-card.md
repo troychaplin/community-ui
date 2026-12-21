@@ -30,14 +30,14 @@ import { SlackCard } from '@/components/SlackCard';
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `eyebrow` | `string` | — | — |
+| `eyebrow` | `string` | — | The small line above the title |
 | `title` * | `string` | — | — |
 | `description` | `string` | — | — |
 | `channel` * | `string` | — | The channel the preview shows, e.g. "# yow-ottawa" |
-| `messages` * | `ChatMessage[]` | — | — |
+| `messages` * | `ChatMessage[]` | — | The messages in the chat preview, in the order shown |
 | `cta` * | `{ label: string; href: string }` | — | — |
-| `previewLabel` | `string` | `'Recent messages'` | — |
-| `headingLevel` | `keyof typeof headingLevelClasses` | `2` | — |
+| `previewLabel` | `string` | `'Recent messages'` | Read by screen readers before the chat preview |
+| `headingLevel` | `keyof typeof headingLevelClasses` | `2` | Heading level of the title, to fit the page outline |
 
 ## CSS classes
 

@@ -35,7 +35,7 @@ import { SectionHeading } from '@/components/SectionHeading';
 | `title` * | `ReactNode` | — | — |
 | `description` | `ReactNode` | — | — |
 | `action` | `ReactNode` | — | Sits at the end of the row on wide screens: an ArrowLink, a toggle |
-| `level` | `keyof typeof headingLevelClasses` | `2` | — |
+| `level` | `keyof typeof headingLevelClasses` | `2` | Heading level of the title, to fit the page outline |
 | `titleId` | `string` | — | Gives the heading an id, for a section's aria-labelledby |
 
 ## CSS classes

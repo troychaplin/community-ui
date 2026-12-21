@@ -31,8 +31,8 @@ import { RegionFilter } from '@/components/RegionFilter';
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `options` * | `RegionOption[]` | — | — |
-| `value` * | `string` | — | — |
+| `options` * | `RegionOption[]` | — | The choices; give the "All" option no `region` so it has no dot |
+| `value` * | `string` | — | The selected option's `value` |
 | `onChange` * | `(value: string) => void` | — | — |
 | `label` | `string` | `'Province or region'` | Names the filter; shown above the select |
 | `variant` | `'tabs' \| 'select' \| 'responsive'` | `'responsive'` | `tabs` for a row of pills, `select` for a dropdown, `responsive` for tabs on wide screens and a dropdown on phones |
@@ -47,6 +47,7 @@ import { RegionFilter } from '@/components/RegionFilter';
 | `wpc-region-filter__select-field` | Element |
 | `wpc-region-filter__label` | Element |
 | `wpc-region-filter__control` | Element |
+| `wpc-region-filter__control--stripe` | Modifier: the selected option has no region, so the marker is the stripe of region bars |
 | `wpc-region-filter__marker` | Element |
 | `wpc-region-filter__bar` | Element |
 | `wpc-region-filter__select` | Element |

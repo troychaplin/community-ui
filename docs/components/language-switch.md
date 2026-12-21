@@ -7,7 +7,8 @@ Links to the current page in each language, the current one marked
 ## When to use
 
 - Switch the page between English and French
-- `compact` in the header, `full` in the footer
+- `compact` for a pill in a bar, `full` for a list of language names
+- Not used by any component right now: the site is English only, and a language dropdown may replace the switch later
 
 ## Design
 

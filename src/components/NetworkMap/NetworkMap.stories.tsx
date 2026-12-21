@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Section } from '../Section';
-import { canadaNetwork } from '../../stories/data/home';
+import { canadaNetwork, networkCallout, networkLegend } from '../../stories/data/home';
 import { NetworkMap } from './NetworkMap';
 
 const meta = {
@@ -18,8 +18,10 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+// As on the home page: stations and lines only
 export const Canada: Story = {};
 
-export const WithoutCallout: Story = { args: { callout: undefined, highlight: undefined } };
+// The optional callout card, with the station it points at circled
+export const WithCallout: Story = { args: { callout: networkCallout, highlight: 'vancouver' } };
 
-export const WithoutLegend: Story = { args: { legend: undefined } };
+export const WithLegend: Story = { args: { legend: networkLegend } };

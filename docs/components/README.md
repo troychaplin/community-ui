@@ -76,6 +76,7 @@ Grouped as in Storybook, where each component is titled `Components/<Group>/<Nam
 | [EventCard](./event-card.md) | An upcoming meetup: date, group, title and who's going. The whole card links to the event. | DateBadge, Chip, AvatarStack, Link | complete |
 | [GroupCard](./group-card.md) | A meetup group: its station code on a dark panel crossed by its region's line, then its details. The whole card links to the group. | AvatarStack, RegionDot, Icon, Link | complete |
 | [SlackCard](./slack-card.md) | An invitation to the community Slack with a preview of a channel | Button | complete |
+| [CalloutCard](./callout-card.md) | A short prompt with one button, e.g. pointing people with no group nearby to where they can start one | Button, Icon | complete |
 | [PostCard](./post-card.md) | A community update or news post. The whole card links to the post. | Chip, Icon, Link | complete |
 
 ### Content
@@ -112,10 +113,10 @@ Grouped as in Storybook, where each component is titled `Components/<Group>/<Nam
 | Component | Variants / notes | Depends on | Status |
 |---|---|---|---|
 | [Logo](./logo.md) | The station-ring mark and site name, linking home | Link | complete |
-| [LanguageSwitch](./language-switch.md) | Links to the current page in each language, the current one marked | Link | complete |
-| [SiteHeader](./site-header.md) | The top bar: logo, main navigation and language switch, with a menu button on narrow screens. It has no background of its own, so it takes the section it sits in. | Logo, LanguageSwitch, Button, Icon, Link | complete |
-| [MobileMenu](./mobile-menu.md) | The full-screen navigation the SiteHeader's menu button opens on narrow screens. Controlled: the app owns `open`. | Logo, LanguageSwitch, Button, Icon, Link | complete |
-| [SiteFooter](./site-footer.md) | The dark site footer: a strip of region colours, the brand, link columns and the language list | Logo, LanguageSwitch, Button, Link | complete |
+| [LanguageSwitch](./language-switch.md) | Links to the current page in each language, the current one marked. Not used while the site is English only. | Link | complete |
+| [SiteHeader](./site-header.md) | The top bar: logo, main navigation and a button, with a menu button on narrow screens. It has no background of its own, so it takes the section it sits in. | Logo, Button, Icon, Link | complete |
+| [MobileMenu](./mobile-menu.md) | The full-screen navigation the SiteHeader's menu button opens on narrow screens. Controlled: the app owns `open`. | Logo, Button, Icon, Link | complete |
+| [SiteFooter](./site-footer.md) | The dark site footer: a strip of region colours, the brand and link columns | Logo, Button, Link | complete |
 
 ### Sections
 
@@ -124,7 +125,7 @@ Grouped as in Storybook, where each component is titled `Components/<Group>/<Nam
 | [NetworkMap](./network-map.md) | The transit-style map of meetup groups: region lines joining station labels. Data driven, so the same component draws any country. | RegionDot, Link | complete |
 | [Hero](./hero.md) | The dark home page hero: header, headline, stats, search and the network map | Stat | complete |
 | [RouteSteps](./route-steps.md) | Numbered steps drawn as stations on a line: across on wide screens, down on phones | ArrowLink | complete |
-| [StartGroupForm](./start-group-form.md) | The dark "start a group" proposal form. Controlled: the app owns the values and submits them. | TextField, SelectField, Button, Icon | complete |
+| [AddGroupForm](./add-group-form.md) | The dark "add your group" form for organizers whose meetup isn't listed. Controlled: the app owns the values and submits them. | TextField, SelectField, Button, Icon | complete |
 
 ### Utilities
 

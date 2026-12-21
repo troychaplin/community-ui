@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Icon } from './Icon';
-import { iconPaths } from './paths';
+import { Icon, icons } from './Icon';
 import type { IconName } from './Icon';
 
 const meta = {
@@ -8,7 +7,7 @@ const meta = {
     component: Icon,
     args: { name: 'arrow-right', size: 24 },
     argTypes: {
-        name: { control: 'select', options: Object.keys(iconPaths) },
+        name: { control: 'select', options: Object.keys(icons) },
     },
 } satisfies Meta<typeof Icon>;
 
@@ -29,7 +28,7 @@ export const AllIcons: Story = {
                 listStyle: 'none',
             }}
         >
-            {(Object.keys(iconPaths) as IconName[]).map((name) => (
+            {(Object.keys(icons) as IconName[]).map((name) => (
                 <li
                     key={name}
                     style={{
