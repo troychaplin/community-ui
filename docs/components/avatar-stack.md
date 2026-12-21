@@ -32,7 +32,7 @@ import { AvatarStack } from '@/components/AvatarStack';
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `people` * | `Person[]` | — | — |
+| `people` * | `Person[]` | — | The people to show, in order; only the first `max` get an avatar |
 | `max` | `number` | `3` | How many avatars to show before the "+N" count |
 | `total` | `number` | — | Everyone in the group, when more than `people` lists |
 | `size` | `'small' \| 'medium'` | `'small'` | — |

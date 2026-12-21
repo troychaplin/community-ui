@@ -34,6 +34,10 @@ $wpc-regions: (bc, prairies, ontario, quebec, atlantic, north);
     --wpc--color-border: var(--wpc--color-inverse-border);
     --wpc--color-border-hover: var(--wpc--color-inverse-border-strong);
     --wpc--color-link: var(--wpc--color-inverse-accent);
+    --wpc--color-focus: var(--wpc--color-inverse-accent);
+    // The ring colour for this section's own background. default-roles leaves it alone, so a ring
+    // drawn around a light island (the hero's white search field) still reads on the dark section.
+    --wpc-section-focus: var(--wpc--color-inverse-accent);
 
     color: var(--wpc--color-text);
 }
@@ -52,6 +56,7 @@ $wpc-regions: (bc, prairies, ontario, quebec, atlantic, north);
     --wpc--color-border: var(--wpc--color-neutral-200);
     --wpc--color-border-hover: var(--wpc--color-neutral-300);
     --wpc--color-link: var(--wpc--color-blue-600);
+    --wpc--color-focus: var(--wpc--color-blue-600);
 
     color: var(--wpc--color-text);
 }
@@ -95,8 +100,10 @@ $wpc-regions: (bc, prairies, ontario, quebec, atlantic, north);
     }
 }
 
-@mixin focus-ring {
-    outline: 2px solid var(--wpc--color-focus);
+// Pass $color for a ring drawn outside a default-roles island, e.g.
+// focus-ring(var(--wpc-section-focus, var(--wpc--color-focus)))
+@mixin focus-ring($color: var(--wpc--color-focus)) {
+    outline: 2px solid $color;
     outline-offset: 2px;
 }
 

@@ -7,7 +7,11 @@ const meta = {
     title: 'Components/Cards/Group Card',
     component: GroupCard,
     args: groups[0],
-    decorators: [(Story) => <div style={{ maxWidth: '24rem' }}>{Story()}</div>],
+    // Card width, unless a story sets `fullWidth` (story decorators nest inside this one, so they can't widen it)
+    decorators: [
+        (Story, { parameters }) =>
+            parameters.fullWidth ? Story() : <div style={{ maxWidth: '24rem' }}>{Story()}</div>,
+    ],
 } satisfies Meta<typeof GroupCard>;
 
 export default meta;
@@ -17,8 +21,10 @@ export const Full: Story = {};
 
 export const Compact: Story = { args: { variant: 'compact' } };
 
+export const WithBadge: Story = { args: { badge: 'New' } };
+
 export const AllRegions: Story = {
-    decorators: [(Story) => <div style={{ maxWidth: 'none' }}>{Story()}</div>],
+    parameters: { fullWidth: true },
     render: () => (
         <Grid columns={3}>
             {groups.map((group) => (

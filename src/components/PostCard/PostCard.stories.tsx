@@ -7,7 +7,11 @@ const meta = {
     title: 'Components/Cards/Post Card',
     component: PostCard,
     args: posts[0],
-    decorators: [(Story) => <div style={{ maxWidth: '24rem' }}>{Story()}</div>],
+    // Card width, unless a story sets `fullWidth` (story decorators nest inside this one, so they can't widen it)
+    decorators: [
+        (Story, { parameters }) =>
+            parameters.fullWidth ? Story() : <div style={{ maxWidth: '24rem' }}>{Story()}</div>,
+    ],
 } satisfies Meta<typeof PostCard>;
 
 export default meta;
@@ -16,7 +20,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 export const InAGrid: Story = {
-    decorators: [(Story) => <div style={{ maxWidth: 'none' }}>{Story()}</div>],
+    parameters: { fullWidth: true },
     render: () => (
         <Grid columns={3}>
             {posts.map((post) => (

@@ -35,7 +35,7 @@ import { Section } from '@/components/Section';
 | `tone` | `keyof typeof sectionToneClasses` | `'default'` | `inverse` is a dark section: it re-declares the colour roles, so components inside follow |
 | `spacing` | `'none' \| 'medium' \| 'large'` | `'large'` | Space above and below: `large` for page sections, `medium` for tighter ones |
 | `width` | `'wide' \| 'content' \| 'full'` | `'wide'` | `wide` and `content` centre the children in the layout width; `full` leaves them edge to edge |
-| `as` | `'section' \| 'div' \| 'header' \| 'footer' \| 'aside'` | — | — |
+| `as` | `'section' \| 'div' \| 'header' \| 'footer' \| 'aside'` | `'section'` | The element to render; a `section` is a landmark only when named, e.g. with `aria-labelledby` |
 | `children` * | `ReactNode` | — | — |
 
 ## CSS classes

@@ -1,6 +1,6 @@
 # SiteHeader
 
-The top bar: logo, main navigation and language switch, with a menu button on narrow screens. It has no background of its own, so it takes the section it sits in.
+The top bar: logo, main navigation and a button, with a menu button on narrow screens. It has no background of its own, so it takes the section it sits in.
 
 **Status:** complete
 
@@ -22,7 +22,7 @@ import { SiteHeader } from '@/components/SiteHeader';
 ## Basic usage
 
 ```tsx
-<SiteHeader links={links} languages={languages} currentLanguage="en" onMenuToggle={open} menuId="site-menu" />
+<SiteHeader links={links} onMenuToggle={open} menuId="site-menu" />
 ```
 
 ## Props
@@ -33,14 +33,12 @@ import { SiteHeader } from '@/components/SiteHeader';
 |---|---|---|---|
 | `logo` | `ReactNode` | `<Logo />` | Defaults to the WP Community Logo |
 | `links` * | `NavLink[]` | — | — |
-| `languages` * | `Language[]` | — | — |
-| `currentLanguage` * | `string` | — | — |
 | `cta` | `{ label: string; href: string }` | — | The button at the end of the bar on wide screens |
 | `menuOpen` | `boolean` | `false` | Whether the MobileMenu this header opens is open |
 | `onMenuToggle` | `() => void` | — | Called by the menu button on narrow screens |
 | `menuId` | `string` | — | The id of the MobileMenu, for aria-controls |
-| `menuLabel` | `string` | `'Menu'` | — |
-| `navLabel` | `string` | `'Main'` | — |
+| `menuLabel` | `string` | `'Menu'` | The menu button's accessible name |
+| `navLabel` | `string` | `'Main'` | Names the main navigation for screen readers |
 
 ## CSS classes
 

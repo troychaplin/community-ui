@@ -34,11 +34,11 @@ import { NetworkMap } from '@/components/NetworkMap';
 | `stations` * | `MapStation[]` | — | — |
 | `lines` * | `MapLine[]` | — | — |
 | `width` | `number` | `1440` | The grid the stations, lines and callout are placed on; the map scales to its container |
-| `height` | `number` | `420` | — |
+| `height` | `number` | `420` | With `width`, the grid stations are placed on |
 | `label` * | `string` | — | Names the map for screen readers |
-| `legend` | `{ region: Region; label: string }[]` | — | — |
-| `legendLabel` | `string` | `'Regions'` | — |
-| `callout` | `MapCallout` | — | — |
+| `legend` | `{ region: Region; label: string }[]` | — | Region names with their dots, shown under the map as its caption |
+| `legendLabel` | `string` | `'Regions'` | Names the legend for screen readers |
+| `callout` | `MapCallout` | — | A card pinned on the map, linking to an event; placed on the map's grid |
 | `highlight` | `string` | — | A station to circle, e.g. the next meetup's |
 
 ## CSS classes

@@ -22,7 +22,7 @@ import { MobileMenu } from '@/components/MobileMenu';
 ## Basic usage
 
 ```tsx
-<MobileMenu open={open} onClose={close} links={links} languages={languages} currentLanguage="en" />
+<MobileMenu open={open} onClose={close} links={links} />
 ```
 
 ## Props
@@ -36,11 +36,9 @@ import { MobileMenu } from '@/components/MobileMenu';
 | `id` | `string` | — | Matches the SiteHeader's menuId |
 | `logo` | `ReactNode` | `<Logo />` | — |
 | `links` * | `NavLink[]` | — | — |
-| `languages` * | `Language[]` | — | — |
-| `currentLanguage` * | `string` | — | — |
-| `cta` | `{ label: string; href: string }` | — | — |
-| `closeLabel` | `string` | `'Close menu'` | — |
-| `navLabel` | `string` | `'Main'` | — |
+| `cta` | `{ label: string; href: string }` | — | The full-width button at the bottom of the menu |
+| `closeLabel` | `string` | `'Close menu'` | The close button's accessible name |
+| `navLabel` | `string` | `'Main'` | Names the dialog and its navigation for screen readers |
 | `className` | `string` | — | — |
 
 ## CSS classes
@@ -54,7 +52,6 @@ import { MobileMenu } from '@/components/MobileMenu';
 | `wpc-mobile-menu__links` | Element |
 | `wpc-mobile-menu__link` | Element |
 | `wpc-mobile-menu__footer` | Element |
-| `wpc-mobile-menu__languages` | Element |
 
 ## Design tokens
 
@@ -87,8 +84,9 @@ Meant for narrow screens; nothing stops it opening wider.
 ## Accessibility
 
 - `role="dialog"` with `aria-modal`; focus moves to the close button and Escape closes it
-- Focus is not trapped yet (see open questions)
+- Focus stays inside the menu while it's open: Tab from the last control wraps to the first, and Shift+Tab from the first wraps to the last
+- On close, focus returns to the menu button that opened it (the control whose `aria-controls` names the menu's `id`), or to whatever had focus before the menu opened. Pass the same `id` as the SiteHeader's `menuId` so the menu can find its button
 
 ## Open questions
 
-- Trap focus inside the menu while open, and return it to the menu button on close.
+None.

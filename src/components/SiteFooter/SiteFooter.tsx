@@ -1,7 +1,5 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { Button } from '../Button';
-import { LanguageSwitch } from '../LanguageSwitch';
-import type { Language } from '../LanguageSwitch';
 import { Link } from '../LinkProvider';
 import { Logo } from '../Logo';
 import { cx } from '../../utils/classNames';
@@ -18,9 +16,6 @@ export interface SiteFooterProps extends Omit<ComponentProps<'footer'>, 'childre
     description?: string;
     cta?: { label: string; href: string };
     columns: FooterColumn[];
-    languages: Language[];
-    currentLanguage: string;
-    languageLabel?: string;
     /** The copyright line */
     legal: string;
     /** A second line at the end of the bottom bar */
@@ -29,15 +24,12 @@ export interface SiteFooterProps extends Omit<ComponentProps<'footer'>, 'childre
 
 const stripe = Object.keys(regionClasses).filter((region) => region !== 'north');
 
-// The dark site footer: a strip of region colours, the brand, link columns and the language list
+// The dark site footer: a strip of region colours, the brand and link columns
 export const SiteFooter = ({
     logo = <Logo size="medium" />,
     description,
     cta,
     columns,
-    languages,
-    currentLanguage,
-    languageLabel = 'Language',
     legal,
     note,
     className,
@@ -75,17 +67,6 @@ export const SiteFooter = ({
                             </ul>
                         </nav>
                     ))}
-                    <div className="wpc-site-footer__column">
-                        <p className="wpc-site-footer__heading" aria-hidden="true">
-                            {languageLabel}
-                        </p>
-                        <LanguageSwitch
-                            languages={languages}
-                            current={currentLanguage}
-                            variant="full"
-                            label={languageLabel}
-                        />
-                    </div>
                 </div>
             </div>
             <div className="wpc-site-footer__bottom">

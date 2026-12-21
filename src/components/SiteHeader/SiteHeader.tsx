@@ -1,8 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { Button } from '../Button';
 import { Icon } from '../Icon';
-import { LanguageSwitch } from '../LanguageSwitch';
-import type { Language } from '../LanguageSwitch';
 import { Link } from '../LinkProvider';
 import { Logo } from '../Logo';
 import { cx } from '../../utils/classNames';
@@ -19,8 +17,6 @@ export interface SiteHeaderProps extends Omit<ComponentProps<'header'>, 'childre
     /** Defaults to the WP Community Logo */
     logo?: ReactNode;
     links: NavLink[];
-    languages: Language[];
-    currentLanguage: string;
     /** The button at the end of the bar on wide screens */
     cta?: { label: string; href: string };
     /** Whether the MobileMenu this header opens is open */
@@ -33,13 +29,11 @@ export interface SiteHeaderProps extends Omit<ComponentProps<'header'>, 'childre
     navLabel?: string;
 }
 
-// The top bar: logo, main navigation and language switch, with a menu button on narrow screens.
+// The top bar: logo, main navigation and a button, with a menu button on narrow screens.
 // It has no background of its own, so it takes the section it sits in.
 export const SiteHeader = ({
     logo = <Logo />,
     links,
-    languages,
-    currentLanguage,
     cta,
     menuOpen = false,
     onMenuToggle,
@@ -68,7 +62,6 @@ export const SiteHeader = ({
                 </ul>
             </nav>
             <div className="wpc-site-header__end">
-                <LanguageSwitch languages={languages} current={currentLanguage} />
                 {cta && (
                     <Button href={cta.href} variant="strong" size="small" className="wpc-site-header__cta">
                         {cta.label}

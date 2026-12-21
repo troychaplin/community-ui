@@ -35,13 +35,13 @@ import { EventCard } from '@/components/EventCard';
 | `title` * | `string` | — | — |
 | `date` * | `string` | — | ISO date, e.g. "2027-01-08" |
 | `timeLabel` * | `string` | — | The local day and time as it should read, e.g. "Thu · 6:30 p.m." |
-| `group` * | `{ code: string; name: string; region: Region }` | — | — |
-| `attendees` | `Person[]` | — | — |
-| `attendeeTotal` | `number` | — | — |
+| `group` * | `{ code: string; name: string; region: Region }` | — | The hosting group, shown as a chip: "{code} · {name}" in the region's colours |
+| `attendees` | `Person[]` | — | People to show as avatars; leave out to hide the avatars |
+| `attendeeTotal` | `number` | — | Everyone attending, when `attendees` lists only some; sets the "+N" count |
 | `goingLabel` | `string` | — | e.g. "46 going" or "57 inscrits" |
-| `attendeesLabel` | `string` | `'Attending'` | — |
-| `locale` | `string` | `'en-CA'` | — |
-| `headingLevel` | `keyof typeof headingLevelClasses` | `3` | — |
+| `attendeesLabel` | `string` | `'Attending'` | Names the avatar list for screen readers |
+| `locale` | `string` | `'en-CA'` | BCP 47 locale for the date badge, e.g. "fr-CA" |
+| `headingLevel` | `keyof typeof headingLevelClasses` | `3` | Heading level of the title, to fit the page outline |
 
 ## CSS classes
 
@@ -73,7 +73,7 @@ import { EventCard } from '@/components/EventCard';
 | `--wpc--spacing-large` | padding |
 | `--wpc--spacing-medium` | gap |
 | `--wpc--spacing-small` | gap |
-| `--wpc--spacing-x-small` | gap |
+| `--wpc--spacing-x-small` | gap, margin-block-start |
 | `--wpc--transition-fast` | value |
 
 - Focus uses the `focus-ring` mixin (`--wpc--color-focus`).
@@ -82,7 +82,7 @@ Raw values: 1px for hairlines, stroke and border widths, which have no token.
 
 ## Responsive behaviour
 
-Fills its grid cell.
+Fills its grid cell, so every card in a row is as tall as the tallest, with the footer at the bottom.
 
 ## Accessibility
 

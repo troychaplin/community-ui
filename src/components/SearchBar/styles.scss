@@ -38,8 +38,9 @@
         }
     }
 
+    // The field is a white island, so its ring takes the colour of the section around it
     &__field:focus-within {
-        @include focus-ring;
+        @include focus-ring(var(--wpc-section-focus, var(--wpc--color-focus)));
     }
 
     &__actions {
@@ -78,7 +79,7 @@
         }
 
         &:focus-within {
-            @include focus-ring;
+            @include focus-ring(var(--wpc-section-focus, var(--wpc--color-focus)));
         }
 
         &__actions {

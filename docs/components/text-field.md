@@ -38,7 +38,7 @@ import { TextField } from '@/components/TextField';
 | `type` | `'text' \| 'email' \| 'tel' \| 'url' \| 'search'` | `'text'` | — |
 | `placeholder` | `string` | — | — |
 | `multiline` | `boolean` | `false` | A textarea instead of a single line |
-| `rows` | `number` | `4` | — |
+| `rows` | `number` | `4` | Visible lines when `multiline` |
 | `required` | `boolean` | `false` | — |
 | `autoComplete` | `string` | — | — |
 | `hint` | `string` | — | Help text under the field |

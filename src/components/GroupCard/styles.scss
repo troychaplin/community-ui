@@ -6,6 +6,9 @@
     position: relative;
     display: flex;
     flex-direction: column;
+    box-sizing: border-box;
+    // Fill a grid cell, so the cards in a row match the tallest
+    height: 100%;
     overflow: hidden;
     border: 1px solid var(--wpc--color-border);
     border-radius: var(--wpc--radius-lg);
@@ -122,18 +125,18 @@
     }
 
     &__description {
-        flex: 1;
-        margin: 0;
+        margin: 0 0 var(--wpc--spacing-small);
         color: var(--wpc--color-text);
         font-size: var(--wpc--font-size-medium);
         line-height: var(--wpc--line-height-normal);
     }
 
+    // The auto margin takes a stretched card's spare height, so the stats and footer sit at its foot
     &__stats {
         display: flex;
         flex-wrap: wrap;
         gap: var(--wpc--spacing-large);
-        margin: var(--wpc--spacing-2x-small) 0 0;
+        margin: auto 0 var(--wpc--spacing-x-small);
         padding-block: var(--wpc--spacing-small);
         border-block: 1px solid var(--wpc--color-border);
     }
@@ -163,7 +166,12 @@
         align-items: center;
         justify-content: space-between;
         gap: var(--wpc--spacing-small);
+        margin-block-start: auto;
         padding-block-start: var(--wpc--spacing-2x-small);
+    }
+
+    &__stats + &__footer {
+        margin-block-start: 0;
     }
 
     &__cta {

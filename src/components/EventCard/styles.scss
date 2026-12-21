@@ -6,6 +6,8 @@
     flex-direction: column;
     gap: var(--wpc--spacing-medium);
     box-sizing: border-box;
+    // Fill a grid cell, so the cards in a row match the tallest; the title grows to push the footer down
+    height: 100%;
     padding: var(--wpc--spacing-large);
     border: 1px solid var(--wpc--color-border);
     border-radius: var(--wpc--radius-lg);
@@ -63,11 +65,14 @@
         }
     }
 
+    // With the card's gap, 24px above the footer, matching the space above the GroupCard's stats.
+    // A margin, since the global heading styles zero the title's bottom margin.
     &__footer {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: var(--wpc--spacing-small);
+        margin-block-start: var(--wpc--spacing-x-small);
     }
 
     &__going {

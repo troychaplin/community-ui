@@ -31,8 +31,8 @@ import { SegmentedControl } from '@/components/SegmentedControl';
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `options` * | `SegmentedOption[]` | — | — |
-| `value` * | `string` | — | — |
+| `options` * | `SegmentedOption[]` | — | The choices, each with an optional icon |
+| `value` * | `string` | — | The selected option's `value` |
 | `onChange` * | `(value: string) => void` | — | — |
 | `label` * | `string` | — | Names the group for screen readers, e.g. "View" |
 

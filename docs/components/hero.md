@@ -31,11 +31,11 @@ import { Hero } from '@/components/Hero';
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `header` | `ReactNode` | — | The SiteHeader, drawn over the hero's background |
-| `eyebrow` | `ReactNode` | — | — |
+| `eyebrow` | `ReactNode` | — | The small mono line above the title, e.g. "17 groups · 10 provinces" |
 | `title` * | `ReactNode` | — | — |
 | `highlight` | `ReactNode` | — | Words after the title, in the highlight colour |
 | `description` | `ReactNode` | — | — |
-| `stats` | `{ value: ReactNode; label: ReactNode }[]` | — | — |
+| `stats` | `{ value: ReactNode; label: ReactNode }[]` | — | Big figures beside the description; wide screens only |
 | `search` | `ReactNode` | — | Usually a SearchBar |
 | `media` | `ReactNode` | — | Full-width art under the search, usually a NetworkMap. Shown on wide screens only. |
 

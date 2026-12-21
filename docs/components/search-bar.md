@@ -38,7 +38,7 @@ import { SearchBar } from '@/components/SearchBar';
 | `label` | `string` | `'Search meetups'` | The field's accessible name |
 | `placeholder` | `string` | `'City, province or postal code'` | — |
 | `submitLabel` | `string` | `'Find meetups'` | — |
-| `nearMeLabel` | `string` | `'Near me'` | — |
+| `nearMeLabel` | `string` | `'Near me'` | Text of the "Near me" button, which shows only with `onNearMe` |
 
 ## CSS classes
 

@@ -25,6 +25,13 @@
     gap: var(--wpc--spacing-large);
 }
 
+/* Cards stacked in one column of the split, each at its own height */
+.home-page__column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wpc--spacing-large);
+}
+
 .home-page__faq {
     display: grid;
     gap: var(--wpc--spacing-x-large);
@@ -49,10 +56,6 @@
 
     .home-page__desktop-only.wpc-grid {
         display: grid;
-    }
-
-    .home-page__desktop-only.wpc-segmented-control {
-        display: inline-flex;
     }
 }
 

@@ -1,7 +1,7 @@
 @use '../../styles/wpc-variables' as *;
 @use '../../styles/mixins' as *;
 
-.wpc-start-group-form {
+.wpc-add-group-form {
     @include inverse-roles;
 
     display: flex;

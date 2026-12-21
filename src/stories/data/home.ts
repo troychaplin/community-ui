@@ -1,9 +1,10 @@
 // Sample content for the stories, taken from the designs. An app passes its own data.
+import type { AddGroupFormProps } from '../../components/AddGroupForm';
+import type { CalloutCardProps } from '../../components/CalloutCard';
 import type { EventCardProps } from '../../components/EventCard';
 import type { FaqItem } from '../../components/FaqList';
 import type { GroupCardProps } from '../../components/GroupCard';
 import type { HeroProps } from '../../components/Hero';
-import type { Language } from '../../components/LanguageSwitch';
 import type { MobileMenuProps } from '../../components/MobileMenu';
 import type { NetworkMapProps } from '../../components/NetworkMap';
 import type { PostCardProps } from '../../components/PostCard';
@@ -12,12 +13,6 @@ import type { RouteStep } from '../../components/RouteSteps';
 import type { NavLink, SiteHeaderProps } from '../../components/SiteHeader';
 import type { SiteFooterProps } from '../../components/SiteFooter';
 import type { SlackCardProps } from '../../components/SlackCard';
-import type { StartGroupFormProps } from '../../components/StartGroupForm';
-
-export const languages: Language[] = [
-    { code: 'en', label: 'EN', name: 'English', href: '/en' },
-    { code: 'fr', label: 'FR', name: 'Français', href: '/fr' },
-];
 
 export const navLinks: NavLink[] = [
     { label: 'Meetups', href: '/groups' },
@@ -31,15 +26,11 @@ const slack = { label: 'Join Slack', href: '/slack' };
 
 export const siteHeader: SiteHeaderProps = {
     links: navLinks,
-    languages,
-    currentLanguage: 'en',
     cta: slack,
 };
 
 export const mobileMenu: Omit<MobileMenuProps, 'open' | 'onClose'> = {
     links: [...navLinks, { label: 'Our story', href: '/about' }],
-    languages,
-    currentLanguage: 'en',
     cta: { label: 'Join the Slack', href: '/slack' },
 };
 
@@ -48,10 +39,10 @@ export const hero: Omit<HeroProps, 'header' | 'search' | 'media'> = {
     title: 'Find your WordPress people,',
     highlight: 'coast to coast.',
     description:
-        'Free, volunteer-run meetups for developers, designers, bloggers and the WordPress-curious. In English, en français, and always beginner-friendly.',
+        'Free, volunteer-run meetups for developers, designers, bloggers and the WordPress-curious. Always beginner-friendly.',
     stats: [
         { value: '9,400+', label: 'Members' },
-        { value: '38', label: 'Events / month' },
+        { value: '30+', label: 'Monthly events' },
     ],
 };
 
@@ -59,7 +50,6 @@ export const canadaNetwork: NetworkMapProps = {
     label: 'Map of WordPress meetup groups across Canada',
     width: 1440,
     height: 420,
-    highlight: 'vancouver',
     lines: [
         { id: 'bc', region: 'bc', path: 'M110 330 L180 260 L340 260' },
         {
@@ -99,29 +89,32 @@ export const canadaNetwork: NetworkMapProps = {
         { id: 'moncton', name: 'Moncton', code: 'YQM', x: 1290, y: 260, label: 'above', href: '/groups/moncton' },
         { id: 'halifax', name: 'Halifax', code: 'YHZ', x: 1370, y: 260, label: 'below', href: '/groups/halifax' },
     ],
-    callout: {
-        x: 150,
-        y: 40,
-        eyebrow: 'Next stop · Thu Jan 8',
-        title: 'Headless WordPress with Next.js',
-        meta: 'WordPress Vancouver · 46 going',
-        href: '/events/headless-wordpress-nextjs',
-    },
-    legend: [
-        { region: 'bc', label: 'British Columbia' },
-        { region: 'prairies', label: 'Prairies' },
-        { region: 'ontario', label: 'Ontario' },
-        { region: 'quebec', label: 'Québec' },
-        { region: 'atlantic', label: 'Atlantic' },
-    ],
 };
+
+// Optional NetworkMap extras the home page leaves out, kept for the NetworkMap stories
+export const networkCallout: NonNullable<NetworkMapProps['callout']> = {
+    x: 150,
+    y: 40,
+    eyebrow: 'Next stop · Fri Jan 8',
+    title: 'Headless WordPress with Next.js',
+    meta: 'WordPress Vancouver · 46 going',
+    href: '/events/headless-wordpress-nextjs',
+};
+
+export const networkLegend: NonNullable<NetworkMapProps['legend']> = [
+    { region: 'bc', label: 'British Columbia' },
+    { region: 'prairies', label: 'Prairies' },
+    { region: 'ontario', label: 'Ontario' },
+    { region: 'quebec', label: 'Québec' },
+    { region: 'atlantic', label: 'Atlantic' },
+];
 
 export const events: EventCardProps[] = [
     {
         href: '/events/headless-wordpress-nextjs',
         title: 'Headless WordPress with Next.js',
         date: '2027-01-08',
-        timeLabel: 'Thu · 6:30 p.m.',
+        timeLabel: 'Fri · 6:30 p.m.',
         group: { code: 'YVR', name: 'Vancouver', region: 'bc' },
         attendees: [{ name: 'Aiko Kato' }, { name: 'Jordan Singh' }, { name: 'Maya Patel' }],
         attendeeTotal: 46,
@@ -131,7 +124,7 @@ export const events: EventCardProps[] = [
         href: '/events/block-bindings',
         title: 'Block Bindings in WordPress 7.0',
         date: '2027-01-13',
-        timeLabel: 'Tue · 6:00 p.m.',
+        timeLabel: 'Wed · 6:00 p.m.',
         group: { code: 'YYZ', name: 'Toronto', region: 'ontario' },
         attendees: [{ name: 'Lena Tran' }, { name: 'Raj Nair' }, { name: 'Dana Cole' }],
         attendeeTotal: 112,
@@ -141,23 +134,21 @@ export const events: EventCardProps[] = [
         href: '/events/block-themes-clinic',
         title: 'Site Editing & Block Themes Clinic',
         date: '2027-01-14',
-        timeLabel: 'Wed · 6:30 p.m.',
+        timeLabel: 'Thu · 6:30 p.m.',
         group: { code: 'YOW', name: 'Ottawa', region: 'ontario' },
         attendees: [{ name: 'Elena Rostova' }, { name: 'Marcus Chen' }, { name: 'Amira Said' }],
         attendeeTotal: 38,
         goingLabel: '38 going',
     },
     {
-        href: '/fr/evenements/accessibilite-web',
-        title: 'Accessibilité web : les bases',
+        href: '/events/interactivity-api-intro',
+        title: 'Getting Started with the Interactivity API',
         date: '2027-01-20',
-        timeLabel: 'Mar · 18 h 30',
-        group: { code: 'YUL', name: 'Montréal', region: 'quebec' },
-        attendees: [{ name: 'Gabriel Bouchard' }, { name: 'Simone Lavoie' }, { name: 'François Tremblay' }],
-        attendeeTotal: 57,
-        goingLabel: '57 inscrits',
-        attendeesLabel: 'Inscrits',
-        locale: 'fr-CA',
+        timeLabel: 'Wed · 6:30 p.m.',
+        group: { code: 'YHZ', name: 'Halifax', region: 'atlantic' },
+        attendees: [{ name: 'Nadia Hassan' }, { name: 'Owen Murphy' }, { name: 'Priya Das' }],
+        attendeeTotal: 29,
+        goingLabel: '29 going',
     },
 ];
 
@@ -174,7 +165,6 @@ export const groups: GroupCardProps[] = [
         name: 'WordPress Toronto',
         region: 'ontario',
         regionLabel: 'Ontario',
-        badge: 'Next · Jan 13',
         description:
             "Canada's largest meetup. Monthly talks downtown, plus a hands-on beginner track at the Toronto Reference Library.",
         stats: groupStats('2,140', 'Monthly', 'Hybrid'),
@@ -187,7 +177,6 @@ export const groups: GroupCardProps[] = [
         name: 'WordPress Vancouver',
         region: 'bc',
         regionLabel: 'British Columbia',
-        badge: 'Next · Jan 8',
         description: 'Developer-heavy crowd with talks on headless, performance and agency life, then pints in Gastown.',
         stats: groupStats('1,320', 'Monthly', 'In person'),
         organizers: [{ name: 'Aiko Kato' }, { name: 'Jordan Singh' }],
@@ -199,9 +188,7 @@ export const groups: GroupCardProps[] = [
         name: 'WordPress Montréal',
         region: 'quebec',
         regionLabel: 'Québec',
-        badge: 'FR · EN',
-        description:
-            'Rencontres bilingues chaque mois. Bilingual talks, coworking Saturdays and the yearly WordCamp Montréal crew.',
+        description: 'Monthly talks, coworking Saturdays and the crew behind WordCamp Montréal.',
         stats: groupStats('1,080', 'Monthly', 'Hybrid'),
         organizers: [{ name: 'Simone Lavoie' }, { name: 'Gabriel Bouchard' }],
         organizerTotal: 7,
@@ -212,7 +199,6 @@ export const groups: GroupCardProps[] = [
         name: 'WordPress Calgary',
         region: 'prairies',
         regionLabel: 'Alberta',
-        badge: 'Next · Jan 21',
         description: 'Friendly, practical sessions for freelancers and small business owners, with a monthly help desk hour.',
         stats: groupStats('640', 'Monthly', 'In person'),
         organizers: [{ name: 'Ben Holt' }, { name: 'Kara Wells' }],
@@ -223,7 +209,6 @@ export const groups: GroupCardProps[] = [
         name: 'WordPress Halifax',
         region: 'atlantic',
         regionLabel: 'Nova Scotia',
-        badge: 'Next · Jan 27',
         description: 'A tight-knit East Coast group mixing nonprofit site builders, students and agency devs.',
         stats: groupStats('310', 'Bi-monthly', 'Hybrid'),
         organizers: [{ name: 'Callum MacNeil' }, { name: 'Olivia Park' }],
@@ -234,7 +219,6 @@ export const groups: GroupCardProps[] = [
         name: 'WordPress Ottawa',
         region: 'ontario',
         regionLabel: 'Ontario',
-        badge: 'Next · Jan 14',
         description: 'Workshops, presentation nights and coffee hours since 2011, in the capital and online.',
         stats: groupStats('320+', 'Monthly', 'Hybrid'),
         organizers: [{ name: 'Elena Rostova' }, { name: 'Marcus Chen' }],
@@ -307,13 +291,19 @@ export const provinces = [
     { value: 'yt', label: 'Yukon' },
 ];
 
-export const startGroupForm: Pick<StartGroupFormProps, 'eyebrow' | 'title' | 'description' | 'note' | 'submitLabel'> = {
+export const addGroupForm: Pick<AddGroupFormProps, 'eyebrow' | 'title' | 'description' | 'note' | 'submitLabel'> = {
     eyebrow: 'Add a station',
-    title: 'No group in your city yet? Start one.',
+    title: 'Run a meetup? Put it on the map.',
     description:
-        "We'll help with venues, speakers, Meetup.com fees and a starter kit. Most groups begin with five people and a coffee shop.",
-    note: 'A volunteer replies within a week.',
-    submitLabel: 'Send proposal',
+        "Tell us about your group and we'll add it to the map and the directory, so people nearby can find you.",
+    note: 'Expect a reply within a week.',
+    submitLabel: 'Add my group',
+};
+
+export const startGroupCallout: CalloutCardProps = {
+    title: 'No group in your city yet?',
+    description: 'Start one. A short guide covers finding a venue, lining up speakers and running your first event.',
+    cta: { label: 'Start a group', href: '/start-a-group' },
 };
 
 export const posts: PostCardProps[] = [
@@ -332,16 +322,16 @@ export const posts: PostCardProps[] = [
         tagRegion: 'prairies',
         date: '2026-12-04',
         title: 'WordCamp Canada 2027 is calling for organizers',
-        excerpt: 'Help plan our first national WordCamp. Every role welcome, no experience required.',
-        linkLabel: 'Apply to organize',
+        excerpt: "The national WordCamp needs volunteers for every role, no experience required. Here's how to get involved.",
+        linkLabel: 'How to get involved',
     },
     {
         href: '/updates/welcome-guide',
         tag: 'Resource',
         tagRegion: 'quebec',
         date: '2026-11-18',
-        title: 'A bilingual welcome guide for first-time attendees',
-        excerpt: 'What to expect, what to bring and how to find your feet, in English and French.',
+        title: 'A welcome guide for first-time attendees',
+        excerpt: 'What to expect, what to bring and how to find your feet at your first meetup.',
         linkLabel: 'Download guide',
     },
 ];
@@ -356,8 +346,8 @@ export const faqs: FaqItem[] = [
         answer: 'Yes. Every meetup is free and run by volunteers. Some venues ask you to register so they know how many people to expect.',
     },
     {
-        question: 'Are events held in English or French?',
-        answer: 'Each group lists its languages. Many groups in Québec, Ottawa and New Brunswick run bilingual events.',
+        question: 'How do I get my group listed?',
+        answer: "Send its name and a link to its Meetup page or website through the Put it on the map form. Expect a reply within a week.",
     },
     {
         question: 'How do I give a talk at my local group?',
@@ -365,12 +355,12 @@ export const faqs: FaqItem[] = [
     },
     {
         question: 'What does it take to start a new group?',
-        answer: 'A few interested people and a place to meet. Send a proposal and a volunteer will help you with the rest.',
+        answer: 'A few interested people and a place to meet. The Start a group guide walks you through the rest.',
     },
 ];
 
 export const siteFooter: SiteFooterProps = {
-    description: 'A bilingual, volunteer-run home for WordPress meetup groups across Canada.',
+    description: 'An independent home for WordPress meetup groups across Canada.',
     cta: { label: 'Join the Slack', href: '/slack' },
     columns: [
         {
@@ -398,8 +388,6 @@ export const siteFooter: SiteFooterProps = {
             ],
         },
     ],
-    languages,
-    currentLanguage: 'en',
-    legal: '© 2026 WP Community. Built with WordPress.',
-    note: 'Part of the global WordPress community.',
+    legal: '© 2026 WP Community. Built for Spacefast.',
+    note: 'Independently run. Not affiliated with WordPress.org or the WordPress Foundation.',
 };
